@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megazone Galaxy · M365 Copilot · Code · Autopilot(Scout) + Ignite 2026 Essentials</title>
+<style>
+:root{
+  --bg:#060a19;--bg2:#0b1230;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.12);--txt:#eef1ff;--mut:#9aa3c9;--dim:#6b7399;
+  --mint:#6ff2b9;--amber:#ffc46b;--red:#ff6b81;--lav:#b9a6ff;--sky:#8fd3ff;--pink:#ff9ecb;
+  --c1:#8fd3ff;--c2:#b9a6ff;--c3:#ff9ecb;
+  --r:20px;--shadow:0 20px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:10px}
+code,.mono{font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;animation:float 26s ease-in-out infinite alternate}
+.blob.a{width:520px;height:520px;background:var(--c2);top:-120px;left:-120px}
+.blob.b{width:460px;height:460px;background:var(--c1);top:40%;right:-160px;animation-delay:-8s}
+.blob.c{width:420px;height:420px;background:var(--c3);bottom:-160px;left:30%;animation-delay:-14s}
+@keyframes float{to{transform:translate(80px,60px) scale(1.15)}}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(6,10,25,.62);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1280px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,var(--c1),var(--c2),var(--c3),var(--c1));box-shadow:0 0 18px rgba(185,166,255,.6)}
+nav.steps{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.steps a{color:var(--mut);text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:999px;border:1px solid transparent;transition:.3s}
+nav.steps a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:6px;font-size:11px;background:var(--panel2)}
+nav.steps a.on{color:var(--txt);border-color:var(--line);background:var(--panel)}
+nav.steps a.on b{background:linear-gradient(135deg,var(--c1),var(--c2));color:#0b1230}
+.prog{height:2px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));width:0;transition:width .15s}
+main{max-width:1280px;margin:auto;padding:0 22px}
+section{padding:90px 0 40px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;min-height:calc(100vh - 70px);padding-top:30px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);padding:6px 12px;border:1px solid rgba(143,211,255,.35);border-radius:999px;background:rgba(143,211,255,.08)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(36px,5.4vw,68px);line-height:1.05;letter-spacing:-.035em;margin:20px 0 18px;font-weight:850}
+.grad{background:linear-gradient(100deg,var(--c1),var(--c2) 45%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17px;max-width:560px}
+.flow{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.flow a{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--txt);transition:.3s}
+.flow a:hover{transform:translateY(-3px);background:var(--panel2)}
+.flow small{display:block;color:var(--mut);font-size:11.5px}
+.flow .n{font-weight:800;font-size:12px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#0b1230}
+.disclaimer{margin-top:22px;font-size:12px;color:var(--dim)}
+.stage3d{position:relative;height:460px;perspective:1300px}
+.core{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#cfe9ff 8%,#8fb4ff 26%,#5a4fd6 58%,#1b1650 100%);box-shadow:0 0 80px rgba(143,180,255,.55),inset -20px -25px 50px rgba(10,5,50,.7);animation:breath 5s ease-in-out infinite}
+.core::after{content:"Microsoft 365";position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%);font:700 12px "Cascadia Code",Consolas,monospace;color:var(--sky);padding:5px 10px;border-radius:8px;background:rgba(143,211,255,.1);border:1px solid rgba(143,211,255,.3);white-space:nowrap}
+@keyframes breath{50%{transform:scale(1.06);box-shadow:0 0 120px rgba(185,166,255,.7),inset -20px -25px 50px rgba(10,5,50,.7)}}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(185,166,255,.35);transform-style:preserve-3d}
+.ring.r1{width:330px;height:330px;margin:-165px;transform:rotateX(72deg);animation:spinz 14s linear infinite}
+.ring.r2{width:400px;height:400px;margin:-200px;border-color:rgba(143,211,255,.25);transform:rotateX(72deg) rotateY(18deg);animation:spinz 22s linear infinite reverse}
+.ring::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 14px var(--sky)}
+@keyframes spinz{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.orbit{position:absolute;left:50%;top:50%;transform-style:preserve-3d;animation:orbit 26s linear infinite}
+.ocard{position:absolute;width:210px;left:-105px;top:-70px;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);box-shadow:var(--shadow);transform:rotateY(calc(var(--i) * 90deg)) translateZ(300px)}
+.ocard .t{font-size:11px;font-weight:800;letter-spacing:.12em;opacity:.8}
+.ocard h4{font-size:18px;margin:4px 0}
+.ocard p{font-size:12.5px;color:var(--mut)}
+.ocard .bar{height:4px;border-radius:4px;margin-top:10px}
+@keyframes orbit{from{transform:rotateX(-10deg) rotateY(0)}to{transform:rotateX(-10deg) rotateY(360deg)}}
+.shead{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:end;margin-bottom:28px}
+.snum{font-size:88px;font-weight:900;line-height:.8;letter-spacing:-.05em;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;color:#0b1230}
+.shead h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.shead p{color:var(--mut);margin-top:6px;max-width:760px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 40%)}
+.ptitle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:14px 18px;border-bottom:1px solid var(--line)}
+.ptitle .sp{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:14px;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#0b1230;box-shadow:0 8px 30px rgba(143,180,255,.35);transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--panel2);color:var(--txt);box-shadow:none;border:1px solid var(--line)}
+.prompt{margin-top:16px;padding:16px 70px 14px 16px;border-radius:14px;background:rgba(0,0,0,.28);border:1px dashed rgba(255,255,255,.18);font-size:13px;color:#d6dcff;white-space:pre-wrap;overflow-wrap:anywhere;position:relative}
+.prompt .lbl{position:absolute;top:-10px;left:12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:6px;background:var(--bg2);color:var(--sky);border:1px solid var(--line)}
+.copy{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
+.copy:hover{color:var(--txt)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.p-ga{color:var(--mint);background:rgba(111,242,185,.12)}
+.p-pv{color:var(--amber);background:rgba(255,196,107,.12)}
+.p-chk{color:var(--red);background:rgba(255,107,129,.13)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.s1grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.carwrap{position:relative;height:460px;perspective:1100px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.carwrap:active{cursor:grabbing}
+.carfloor{position:absolute;left:50%;bottom:40px;width:520px;height:520px;margin-left:-260px;border-radius:50%;transform:rotateX(78deg);background:radial-gradient(circle,rgba(143,211,255,.25),rgba(185,166,255,.08) 45%,transparent 70%);border:1px solid rgba(143,211,255,.2);pointer-events:none}
+.cyl{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ccard{position:absolute;width:210px;height:250px;left:-105px;top:-145px;padding:18px;border-radius:20px;text-align:left;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow);backface-visibility:hidden;transition:box-shadow .3s,border-color .3s}
+.ccard .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(143,211,255,.15);margin-bottom:12px}
+.ccard b{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+.ccard span{display:block;font-size:12.5px;color:var(--mut)}
+.ccard .k{position:absolute;left:18px;bottom:16px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--sky)}
+.ccard.on{border-color:var(--c1);box-shadow:0 0 0 2px rgba(143,211,255,.5),0 0 50px rgba(143,211,255,.35)}
+.carctl{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;z-index:5}
+.carctl button{width:40px;height:40px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:16px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:.3s}
+.dots i.on{width:22px;border-radius:4px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.detail{padding:22px;display:flex;flex-direction:column;gap:12px}
+.detail h3{font-size:24px;letter-spacing:-.03em}
+.detail .dsc{color:var(--mut);font-size:14px}
+.detail ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px}
+.detail li{padding-left:18px;position:relative}
+.detail li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--a,var(--sky));transform:rotate(45deg)}
+.swap{animation:swap .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}}
+.s2grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.stackwrap{position:relative;height:480px;perspective:1400px;display:grid;place-items:center;overflow:hidden}
+.stack{position:relative;width:300px;height:200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.stackwrap:hover .stack{transform:rotateX(52deg) rotateZ(-30deg)}
+.layer{position:absolute;inset:0;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));backdrop-filter:blur(4px);transform:translateZ(calc(var(--z) * 14px));transition:transform .9s cubic-bezier(.2,.9,.2,1.1),box-shadow .5s,border-color .5s;display:flex;align-items:flex-end;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.stack.built .layer{transform:translateZ(calc(var(--z) * 78px))}
+.layer .ll{font-size:12px;font-weight:800;letter-spacing:.12em;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.35)}
+.layer.act{border-color:var(--c2);box-shadow:0 0 0 2px rgba(185,166,255,.6),0 0 60px rgba(185,166,255,.45)}
+.layer .inner{position:absolute;inset:14px 14px 44px;border-radius:10px;overflow:hidden;opacity:.85}
+.l0 .inner{background:repeating-linear-gradient(90deg,rgba(143,211,255,.25) 0 2px,transparent 2px 22px),repeating-linear-gradient(0deg,rgba(143,211,255,.25) 0 2px,transparent 2px 22px)}
+.l1 .inner{background:repeating-linear-gradient(0deg,transparent 0 10px,rgba(185,166,255,.35) 10px 13px);mask:linear-gradient(90deg,#000 60%,transparent)}
+.l2 .inner{display:flex;align-items:flex-end;gap:6px;padding:8px}
+.l2 .inner i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--c3),var(--c2));height:10%;transition:height .9s cubic-bezier(.2,.9,.2,1.2)}
+.l3 .inner{display:grid;place-items:center;font-size:30px}
+.ide{display:flex;flex-direction:column}
+.ide .tabs{display:flex;gap:4px;padding:10px 12px 0}
+.ide .tabs span{font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px 8px 0 0;background:rgba(255,255,255,.04);color:var(--mut)}
+.ide .tabs span.on{background:rgba(0,0,0,.35);color:var(--txt)}
+pre.codebox{margin:0 12px;padding:14px;min-height:190px;border-radius:0 12px 12px 12px;background:rgba(0,0,0,.35);font-size:12px;line-height:1.65;color:#cfd6ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.caret{display:inline-block;width:7px;height:14px;background:var(--sky);vertical-align:-2px;animation:blink 1s infinite}
+.kw{color:var(--lav)}.st{color:var(--mint)}.cm{color:var(--dim)}
+.phase{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px}
+.phase div{font-size:11.5px;font-weight:700;text-align:center;padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);transition:.4s}
+.phase div.on{color:#0b1230;background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent}
+.phase div.ok{color:var(--mint);border-color:rgba(111,242,185,.4)}
+.ctrl{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);margin-top:auto;flex-wrap:wrap}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.caps .glass{padding:16px}
+.caps h5{font-size:14px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.caps p{font-size:12.5px;color:var(--mut)}
+.s3grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.hubwrap{position:relative;height:520px}
+.hubwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.hubtop{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:3}
+.seg{display:flex;padding:4px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.seg button{padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--panel2);color:var(--txt)}
+.pwr{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.sw{width:46px;height:26px;border-radius:999px;background:var(--mint);position:relative;transition:.3s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:23px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}
+.sw[aria-checked=false]{background:#3a4270}
+.sw[aria-checked=false]::after{left:3px}
+.hubmsg{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;background:rgba(14,20,50,.8);border:1px solid var(--line);white-space:nowrap;z-index:3;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.props div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.props small{display:block;font-size:10.5px;color:var(--dim);font-weight:800;letter-spacing:.06em}
+.props b{font-size:13px}
+.flipgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.flip{perspective:1200px;height:230px}
+.flip .fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .f{position:absolute;inset:0;backface-visibility:hidden;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;text-align:left}
+.flip .bk{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(185,166,255,.16),rgba(255,158,203,.08))}
+.flip h4{font-size:19px;letter-spacing:-.02em}
+.flip p,.flip li{font-size:12.8px;color:var(--mut)}
+.flip ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.flip .hint{margin-top:auto;font-size:11px;color:var(--dim);font-weight:700}
+.router{padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.25s;text-align:left}
+.chip:hover{background:var(--panel2);transform:translateY(-2px)}
+.chip.on{border-color:var(--c2);background:rgba(185,166,255,.15)}
+.docks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;position:relative}
+.dock{padding:16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line);text-align:center;transition:.4s;position:relative;min-height:120px}
+.dock .di{font-size:26px;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;display:grid;place-items:center;background:var(--panel2);transition:.4s}
+.dock b{display:block;font-size:14px}
+.dock small{font-size:11.5px;color:var(--mut)}
+.dock.hit{border-color:var(--hc);box-shadow:0 0 0 2px var(--hc),0 0 60px color-mix(in srgb,var(--hc) 40%,transparent);transform:translateY(-6px)}
+.dock.hit .di{animation:bounce .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bounce{40%{transform:scale(1.3) rotate(-8deg)}}
+.flyer{position:absolute;z-index:10;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2));color:#0b1230;pointer-events:none;white-space:nowrap;box-shadow:0 0 30px rgba(185,166,255,.7);transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .3s}
+.answer{margin-top:18px;padding:16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);min-height:88px}
+.answer h4{font-size:15px;margin-bottom:4px}
+.answer p{font-size:13px;color:var(--mut)}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cmp .glass{padding:22px;transition:.35s}
+.cmp .glass:hover{transform:translateY(-6px) rotateX(4deg)}
+.cmp h3{font-size:20px;margin:10px 0 4px;letter-spacing:-.02em}
+.cmp .q{font-size:13px;color:var(--mut);margin-bottom:12px}
+.cmp ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.cmp li{padding-left:18px;position:relative}
+.cmp li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--a,var(--sky));transform:rotate(45deg)}
+.cmp .out2{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.cmp .out2 b{color:var(--txt)}
+.caveat{margin-top:18px;padding:16px 18px;font-size:12.5px;color:var(--mut)}
+.caveat b{color:var(--amber)}
+footer{max-width:1280px;margin:40px auto 0;padding:30px 22px 50px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+/* ---------- 05 Ignite ---------- */
+.s5top{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.cubebox{display:flex;flex-direction:column}
+.cubestage{position:relative;height:300px;perspective:900px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none}
+.cubestage:active{cursor:grabbing}
+.cube{position:relative;width:170px;height:170px;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--fc,#8fd3ff) 30%,rgba(20,26,60,.92)),rgba(14,20,50,.92));border:1px solid color-mix(in srgb,var(--fc,#8fd3ff) 70%,transparent);box-shadow:inset 0 0 40px color-mix(in srgb,var(--fc,#8fd3ff) 25%,transparent)}
+.face small{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--fc)}
+.face b{font-size:26px;letter-spacing:-.03em}
+.face span{font-size:12px;color:var(--mut)}
+.f0{transform:translateZ(85px)}.f1{transform:rotateY(90deg) translateZ(85px)}.f2{transform:rotateY(180deg) translateZ(85px)}.f3{transform:rotateY(-90deg) translateZ(85px)}
+.ftop{transform:rotateX(90deg) translateZ(85px);--fc:#b9a6ff}.fbot{transform:rotateX(-90deg) translateZ(85px);--fc:#8fd3ff}
+.cubeshadow{position:absolute;left:50%;bottom:26px;width:180px;height:30px;margin-left:-90px;border-radius:50%;background:radial-gradient(rgba(185,166,255,.45),transparent 70%);filter:blur(6px);animation:breath 5s ease-in-out infinite}
+.cubebtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;border-top:1px solid var(--line)}
+.cubebtns button{padding:8px 4px;border-radius:10px;font-size:12px;font-weight:700;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cubebtns button.on{color:#0b1230;background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent}
+.shift{display:flex;flex-direction:column}
+.shiftlist{padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.shrow{display:grid;grid-template-columns:1.1fr auto 26px auto;gap:8px;align-items:center;font-size:13px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.shrow b{font-size:13px}
+.shrow .from{opacity:.55}
+.shrow .arr{height:2px;position:relative;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.shrow .arr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c1),var(--c3));transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.shift.in .shrow .arr::after{transform:scaleX(1)}
+.shrow .to{opacity:0;transform:translateX(-8px);transition:.5s calc(var(--d,0s) + .6s)}
+.shift.in .shrow .to{opacity:1;transform:none}
+.shnote{font-size:11.5px;color:var(--dim);padding:0 16px 14px}
+.p-fr{color:var(--pink);background:rgba(255,158,203,.13)}
+.p-pp{color:var(--lav);background:rgba(185,166,255,.13)}
+.essbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;margin-top:18px}
+.essbar .seg{flex-wrap:wrap}
+.esscount{margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)}
+.essgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px;perspective:1400px}
+.ess{position:relative;height:230px;text-align:left;transform-style:preserve-3d;transition:transform .25s ease-out,opacity .4s;animation:essIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes essIn{from{opacity:0;transform:translateY(24px) rotateX(-14deg)}}
+.ess .fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ess.on .fi{transform:rotateY(180deg)}
+.ess .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.ess .f::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 55%)}
+.ess .bk{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(143,211,255,.12),rgba(185,166,255,.1))}
+.ess .eic{font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--panel2)}
+.ess h4{font-size:15.5px;letter-spacing:-.02em;line-height:1.3}
+.ess p{font-size:12.3px;color:var(--mut);line-height:1.5}
+.ess .cat{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--dim);margin-top:auto}
+.ess .bk h5{font-size:12px;letter-spacing:.08em;color:var(--sky)}
+.ess .chk{margin-top:auto;font-size:11.5px;color:var(--amber);line-height:1.45}
+.ess .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.essempty{grid-column:1/-1;text-align:center;color:var(--dim);padding:30px}
+.note5{font-size:11.5px;color:var(--dim);margin-top:12px}
+@media (max-width:1050px){.s5top{grid-template-columns:1fr}.essgrid{grid-template-columns:repeat(2,1fr)}.esscount{margin-left:0}}
+@media (max-width:600px){.essgrid{grid-template-columns:1fr}.ess{height:220px}.shrow{grid-template-columns:1fr auto;row-gap:4px}.shrow .arr{display:none}.shrow .from{grid-column:1}.cubebtns{grid-template-columns:repeat(2,1fr)}}
+
+@media (max-width:1050px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .s1grid,.s2grid,.s3grid,.cmp{grid-template-columns:1fr}
+  .caps,.docks{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  nav.steps{display:none}
+  .stage3d{height:360px}
+  .ocard{width:160px;left:-80px;padding:12px;transform:rotateY(calc(var(--i) * 90deg)) translateZ(170px)}
+  .ring.r1{width:240px;height:240px;margin:-120px}.ring.r2{width:290px;height:290px;margin:-145px}
+  .core{width:110px;height:110px;margin:-55px}
+  .snum{font-size:60px}
+  .shead{grid-template-columns:1fr;gap:6px}
+  .carwrap{height:400px}
+  .ccard{width:170px;height:220px;left:-85px;top:-130px;padding:14px}
+  .stackwrap{height:400px}.stack{width:220px;height:150px}
+  .flipgrid,.caps,.docks,.props{grid-template-columns:1fr}
+  .flip{height:250px}
+  .hubwrap{height:460px}
+  .pwr{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.demo-entry{margin-top:18px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(120deg,rgba(143,211,255,.12),rgba(185,166,255,.08) 50%,rgba(255,158,203,.1));border:1px solid rgba(255,255,255,.16);border-radius:var(--r);box-shadow:var(--shadow)}
+.demo-entry .demo-copy{max-width:720px}
+.demo-entry small{display:block;color:var(--sky);font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:4px}
+.demo-entry h3{font-size:18px;letter-spacing:-.02em}
+.demo-entry p{font-size:13px;color:var(--mut);margin-top:3px}
+.demo-entry .btn{flex:none;position:relative;isolation:isolate;overflow:hidden}
+.demo-entry .btn::after{content:"";position:absolute;inset:-80%;z-index:-1;background:conic-gradient(transparent,var(--c3),transparent 35%,var(--c1),transparent 70%);animation:demoSpin 4s linear infinite;opacity:.45}
+.demo-entry .btn span{position:relative}
+@keyframes demoSpin{to{transform:rotate(360deg)}}
+#demoWarp{position:fixed;inset:0;z-index:300;pointer-events:none;visibility:hidden;opacity:0;--warp-x:50vw;--warp-y:50vh}
+#demoWarp::before{content:"";position:absolute;left:var(--warp-x);top:var(--warp-y);width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,#fff 0 3%,var(--c1) 14%,var(--c2) 36%,var(--c3) 58%,#070b18 72%);box-shadow:0 0 120px 60px rgba(185,166,255,.65)}
+#demoWarp::after{content:"DEMO";position:absolute;left:var(--warp-x);top:var(--warp-y);transform:translate(-50%,-50%) scale(.4);font:900 12px "Pretendard","Malgun Gothic",sans-serif;letter-spacing:.3em;color:#09112b;opacity:0}
+body.demo-transition{overflow:hidden}
+body.demo-transition main,body.demo-transition header,body.demo-transition footer{transform:scale(.985);filter:blur(3px);transition:transform .65s cubic-bezier(.7,0,.3,1),filter .65s;transform-origin:var(--warp-x) var(--warp-y)}
+body.demo-transition #demoWarp{visibility:visible;opacity:1}
+body.demo-transition #demoWarp::before{transform:translate(-50%,-50%) scale(240);transition:transform .78s cubic-bezier(.65,0,.2,1)}
+body.demo-transition #demoWarp::after{opacity:1;transform:translate(-50%,-50%) scale(1);transition:.35s .2s}
+@media (max-width:700px){.demo-entry{align-items:stretch;flex-direction:column}.demo-entry .btn{justify-content:center}}
+</style>
+<style>
+/* ================= INTRO · MEGAZONE GALAXY ================= */
+body.intro-lock{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:200;background:#03050f;color:var(--txt);transition:opacity .9s ease,visibility .9s}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#galaxy{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#galaxy:active{cursor:grabbing}
+.ig-vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65))}
+.ig-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 22px;z-index:3}
+.ig-brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.2em;font-size:13px}
+.ig-brand i{width:24px;height:24px;border-radius:50%;background:conic-gradient(from 200deg,var(--c1),var(--c2),var(--c3),var(--c1));box-shadow:0 0 22px rgba(185,166,255,.8);animation:igspin 6s linear infinite}
+@keyframes igspin{to{transform:rotate(360deg)}}
+.ig-topr{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ig-topr button{padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ig-topr button:hover{background:rgba(255,255,255,.16)}
+.ig-panel{position:absolute;left:clamp(24px,4vw,150px);top:50%;bottom:auto;transform:translateY(-50%);width:clamp(560px,33vw,940px);padding:clamp(28px,2vw,52px);border-radius:26px;background:rgba(10,14,36,.76);border:1px solid rgba(143,211,255,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 28px 90px rgba(0,0,0,.6),0 0 50px rgba(143,180,255,.12);z-index:3}
+.ig-panel .in{animation:igIn .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes igIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+.ig-tag{font-size:clamp(12px,.8vw,24px);font-weight:800;letter-spacing:.18em;color:var(--sky)}
+.ig-panel h2{font-size:clamp(34px,2.15vw,74px);letter-spacing:-.03em;line-height:1.12;margin:12px 0 16px}
+.ig-panel p{color:#bbc5e6;font-size:clamp(18px,1.05vw,34px);line-height:1.58}
+.ig-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.ig-stats div{padding:clamp(12px,1vw,24px);border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.ig-stats b{display:block;font-size:clamp(24px,1.6vw,52px);font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ig-stats small{display:block;font-size:clamp(12px,.68vw,22px);color:var(--mut);line-height:1.4;margin-top:4px}
+.ig-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ig-chips span{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.ig-src{font-size:10.5px;color:var(--dim);margin-top:12px}
+.ig-go{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.ig-nav{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:3}
+.ig-nav>button{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:18px}
+.ig-dots{display:flex;gap:7px;align-items:center}
+.ig-dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:.35s}
+.ig-dots button.on{width:26px;border-radius:5px;background:linear-gradient(90deg,var(--c1),var(--c3))}
+.ig-hint{position:absolute;right:22px;bottom:38px;font-size:11.5px;color:var(--dim);z-index:3}
+.ig-cue{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mut);z-index:3;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.ig-cue .mouse{width:22px;height:34px;border-radius:12px;border:2px solid rgba(255,255,255,.55);position:relative}
+.ig-cue .mouse i{position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:igWheel 1.8s ease-in-out infinite}
+@keyframes igWheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}80%{opacity:0;transform:translateY(10px)}100%{opacity:0}}
+.ig-cue.busy{opacity:.25}
+#galaxy{cursor:pointer}
+@media (max-width:1050px){.ig-cue{display:none}}
+.ig-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.ig-flash.go{animation:igflash 1.5s ease-in-out}
+@keyframes igflash{0%{opacity:0}35%{opacity:.85}100%{opacity:0}}
+.replay{margin-left:8px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.replay:hover{background:var(--panel2)}
+@media (max-width:600px){
+  .replay{margin-left:auto}
+  .ig-panel{bottom:80px;padding:16px;left:12px;width:calc(100% - 24px)}
+  .ig-panel h2{font-size:21px}
+  .ig-panel p{font-size:12.8px}
+  .ig-stats b{font-size:16px}
+  .ig-stats small{font-size:10px}
+  .ig-hint{display:none}
+  .ig-brand{font-size:11px;letter-spacing:.14em}
+  .ig-topr button{padding:7px 10px;font-size:11.5px}
+}
+</style>
+<style>
+/* ================= FRONTIER ECOSYSTEM · 3 PILLARS ================= */
+.fe-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.fe-two .glass{padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.fe-two .num{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;color:#0b1230;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.fe-two b{display:block;font-size:14.5px;margin-bottom:2px}
+.fe-two p{font-size:12.8px;color:var(--mut)}
+.fe-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.fe-stage{position:relative;height:470px;perspective:1100px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.fe-stage:active{cursor:grabbing}
+.fe-world{position:absolute;left:50%;top:70%;width:0;height:0;transform-style:preserve-3d}
+.fe-base{position:absolute;width:520px;height:250px;left:-260px;top:-125px;border-radius:50%;transform:rotateX(90deg);
+  background:radial-gradient(ellipse,rgba(185,166,255,.35),rgba(143,211,255,.1) 50%,transparent 70%);border:1px solid rgba(185,166,255,.35);box-shadow:0 0 80px rgba(185,166,255,.3)}
+.fe-base::after{content:"";position:absolute;inset:26px;border-radius:50%;border:1px dashed rgba(143,211,255,.35);animation:feSpin 30s linear infinite}
+@keyframes feSpin{to{transform:rotate(360deg)}}
+.fe-step{position:absolute;width:440px;height:150px;left:-220px;top:-75px;transform:rotateX(90deg) translateZ(1px);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.2)}
+.fe-col{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.2,1.2,.3,1) var(--dl,0s)}
+.fe-col .fc{position:absolute;width:76px;height:230px;left:-38px;top:-230px;border:1px solid color-mix(in srgb,var(--pc) 70%,transparent);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 12px),linear-gradient(180deg,color-mix(in srgb,var(--pc) 55%,#141a40),#0d1230);
+  box-shadow:inset 0 0 30px color-mix(in srgb,var(--pc) 30%,transparent);cursor:pointer;transition:box-shadow .4s,filter .4s}
+.fe-col .f1{transform:translateZ(38px)}.fe-col .f2{transform:rotateY(180deg) translateZ(38px)}
+.fe-col .f3{transform:rotateY(90deg) translateZ(38px)}.fe-col .f4{transform:rotateY(-90deg) translateZ(38px)}
+.fe-col .cap{position:absolute;width:96px;height:96px;left:-48px;top:-278px;transform:rotateX(90deg);background:radial-gradient(circle,#fff,var(--pc) 40%,color-mix(in srgb,var(--pc) 40%,#0d1230));border-radius:12px;box-shadow:0 0 40px var(--pc)}
+.fe-col .vt{position:absolute;inset:14px 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:900;letter-spacing:.22em;font-size:15px;color:#fff;text-shadow:0 0 14px var(--pc)}
+.fe-col.sel .fc{box-shadow:inset 0 0 50px var(--pc),0 0 40px var(--pc);filter:brightness(1.25)}
+.fe-col.dim .fc{filter:brightness(.55) saturate(.6)}
+.fe-orb{position:absolute;left:-22px;top:-345px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 35% 30%,#fff,var(--pc) 45%,#1b1650);box-shadow:0 0 30px var(--pc);animation:feBob 3.2s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes feBob{50%{transform:translateY(-12px)}}
+.fe-roof{position:absolute;left:0;top:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,1,.3,1) 1.5s,opacity .8s 1.5s;opacity:0;transform:translateY(-120px)}
+.fe-roof .rf{position:absolute;width:460px;height:46px;left:-230px;top:-300px;transform:translateZ(46px);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.3em;color:#0b1230;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));border-radius:10px;box-shadow:0 0 50px rgba(185,166,255,.6)}
+.fe-roof .rt{position:absolute;width:460px;height:92px;left:-230px;top:-346px;transform:rotateX(90deg);background:linear-gradient(90deg,rgba(143,211,255,.5),rgba(255,158,203,.5));border-radius:10px}
+.fe-stage:not(.built) .fe-col{transform:var(--x) scaleY(0)!important}
+.fe-stage.built .fe-roof{opacity:1;transform:translateY(0)}
+.fe-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:feRise 4s linear infinite;opacity:0}
+@keyframes feRise{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-260px)}}
+.fe-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border-top:1px solid var(--line)}
+.fe-tabs button{padding:9px 6px;border-radius:12px;font-size:12.5px;font-weight:800;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.3s}
+.fe-tabs button[aria-pressed=true]{color:#0b1230;background:var(--pc);border-color:transparent;box-shadow:0 0 24px color-mix(in srgb,var(--pc) 60%,transparent)}
+.fe-detail{padding:22px;display:flex;flex-direction:column;gap:12px}
+.fe-detail .q{font-size:12.5px;color:var(--dim);font-style:italic}
+.fe-detail h3{font-size:24px;letter-spacing:-.03em;line-height:1.25}
+.fe-easy{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:13.5px}
+.fe-easy small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--sky);margin-bottom:3px}
+.fe-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fe-chips span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.fe-link{font-size:12.5px;color:var(--mut);padding-top:10px;border-top:1px solid var(--line)}
+.fe-link b{color:var(--mint)}
+.fe-trust{margin-top:18px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.fe-lab{padding:20px;display:flex;flex-direction:column;gap:12px}
+.fe-lab h4{font-size:18px;letter-spacing:-.02em}
+.fe-lab p{font-size:13px;color:var(--mut)}
+.fe-sw{display:flex;flex-direction:column;gap:8px}
+.fe-sw button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;text-align:left;font-size:13.5px;font-weight:700;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.3s}
+.fe-sw button i{flex:none;width:40px;height:22px;border-radius:999px;background:#3a4270;position:relative;transition:.3s}
+.fe-sw button i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.3s}
+.fe-sw button[aria-pressed=true]{border-color:rgba(111,242,185,.5);background:rgba(111,242,185,.08)}
+.fe-sw button[aria-pressed=true] i{background:var(--mint)}
+.fe-sw button[aria-pressed=true] i::after{left:21px}
+.fe-sw small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+.fe-viz{position:relative;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;min-height:300px}
+.fe-shield{position:relative;width:200px;height:200px;display:grid;place-items:center}
+.fe-shield .ag{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 35% 30%,#fff,var(--c2) 45%,#1b1650);box-shadow:0 0 40px rgba(185,166,255,.7);z-index:2}
+.fe-shield .rg{position:absolute;inset:0;border-radius:50%;border:3px solid var(--mint);opacity:0;transform:scale(.6) rotateX(65deg);transition:opacity .6s,transform .8s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 24px rgba(111,242,185,.5)}
+.fe-shield .rg.r2{inset:-18px;transform:scale(.6) rotateX(65deg) rotateY(60deg)}
+.fe-shield .rg.r3{inset:-36px;transform:scale(.6) rotateX(65deg) rotateY(-60deg)}
+.fe-shield .rg.on{opacity:1;animation:feOrbit 6s linear infinite}
+.fe-shield .rg.r1.on{transform:scale(1) rotateX(65deg)}
+.fe-shield .rg.r2.on{transform:scale(1) rotateX(65deg) rotateY(60deg)}
+.fe-shield .rg.r3.on{transform:scale(1) rotateX(65deg) rotateY(-60deg)}
+.fe-meter{width:100%;max-width:340px;height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.fe-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--amber),var(--mint));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fe-verdict{text-align:center;font-size:14px;font-weight:800}
+.fe-verdict small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.fe-time{margin-top:18px;padding:20px}
+.fe-time h4{font-size:17px;margin-bottom:4px}
+.fe-time>p{font-size:12.8px;color:var(--mut);margin-bottom:14px}
+.fe-track{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;perspective:1200px;position:relative}
+.fe-track::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:2px;background:linear-gradient(90deg,rgba(143,211,255,.2),var(--c2),var(--c3))}
+.fe-yr{position:relative;text-align:left;padding:62px 12px 14px;border-radius:16px;background:rgba(16,22,52,.92);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;opacity:0;transform:rotateX(-30deg) translateY(30px)}
+.fe-time.in .fe-yr{opacity:1;transform:none;transition-delay:var(--d)}
+.fe-yr::before{content:"";position:absolute;left:14px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c2);box-shadow:0 0 12px var(--c2)}
+.fe-yr .y{position:absolute;left:14px;top:36px;font-size:12px;font-weight:800;color:var(--sky)}
+.fe-yr b{display:block;font-size:15px;letter-spacing:-.02em;line-height:1.25;margin-bottom:6px}
+.fe-yr span{display:block;font-size:11.5px;color:var(--mut);line-height:1.45}
+.fe-yr em{display:block;font-style:normal;font-size:11.5px;color:var(--txt);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.fe-yr:hover,.fe-yr.on{transform:translateY(-6px)!important;border-color:var(--c2);background:rgba(40,36,90,.95)}
+.fe-yr.now{border-color:rgba(255,158,203,.6);background:linear-gradient(160deg,rgba(70,30,70,.95),rgba(30,26,70,.95))}
+.fe-yr.now::before{border-color:var(--c3);box-shadow:0 0 16px var(--c3);animation:blink 1.6s infinite}
+.fe-src{font-size:11px;color:var(--dim);margin-top:12px}
+@keyframes feOrbit{from{rotate:0deg}to{rotate:360deg}}
+@media (max-width:1050px){.fe-grid,.fe-trust{grid-template-columns:1fr}.fe-track{grid-template-columns:repeat(2,1fr)}.fe-track::before{display:none}}
+@media (max-width:600px){.fe-two{grid-template-columns:1fr}.fe-stage{height:400px}.fe-world{transform-origin:0 0}.fe-track{grid-template-columns:1fr}}
+@media (max-width:1380px){.logo .logo-t{display:none}}
+nav.steps a{padding:7px 9px;font-size:12px}
+</style>
+<style>
+/* ================= COWORK ================= */
+.cw-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.cw-stage{position:relative;height:500px;perspective:1300px;overflow:hidden}
+.cw-scene{position:absolute;inset:18px 14px 14px;transform-style:preserve-3d;transition:transform .25s ease-out}
+.cw-scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cw-scene path{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2;vector-effect:non-scaling-stroke}
+.cw-scene path.on{stroke:url(#cwg);stroke-width:2.5;stroke-dasharray:6 6;animation:cwFlow .8s linear infinite}
+.cw-scene path.done{stroke:rgba(111,242,185,.55);stroke-dasharray:none}
+@keyframes cwFlow{to{stroke-dashoffset:-12}}
+.cw-node{position:absolute;transform:translate(-50%,-50%) translateZ(var(--tz,0px));border-radius:16px;border:1px solid var(--line);background:rgba(16,22,52,.88);box-shadow:var(--shadow);transition:border-color .4s,box-shadow .4s,opacity .5s,transform .7s cubic-bezier(.2,1.2,.3,1)}
+.cw-goal{left:50%;top:11%;width:min(78%,440px);padding:12px 14px;--tz:40px}
+.cw-goal small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--mint)}
+.cw-goal .gt{font-size:13px;min-height:38px;line-height:1.45}
+.cw-goal.on{border-color:var(--mint);box-shadow:0 0 0 2px rgba(111,242,185,.35),0 0 40px rgba(111,242,185,.25)}
+.cw-lane{top:42%;width:min(29%,190px);padding:10px 11px;--tz:20px;opacity:.45}
+.cw-lane.l0{left:17%}.cw-lane.l1{left:50%}.cw-lane.l2{left:83%}
+.cw-lane .who{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800}
+.cw-lane .who i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px;background:rgba(111,242,185,.15)}
+.cw-lane .task{font-size:11.5px;color:var(--mut);margin:6px 0 8px;min-height:32px;line-height:1.4}
+.cw-lane .mdl{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(185,166,255,.15);color:var(--lav);margin-bottom:7px}
+.cw-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.cw-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--mint))}
+.cw-lane.on{opacity:1;border-color:rgba(111,242,185,.6);box-shadow:0 0 30px rgba(111,242,185,.2);transform:translate(-50%,-50%) translateZ(60px)}
+.cw-lane.done{opacity:1;border-color:rgba(111,242,185,.4)}
+.cw-merge{left:50%;top:66%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;--tz:30px;opacity:.45;background:radial-gradient(circle at 35% 30%,#fff,var(--mint) 40%,#0f3a33)}
+.cw-merge.on{opacity:1;animation:cwPulse 1s ease-in-out infinite}
+.cw-merge.done{opacity:1}
+@keyframes cwPulse{50%{box-shadow:0 0 0 14px rgba(111,242,185,0),0 0 50px rgba(111,242,185,.6)}}
+.cw-mlbl{position:absolute;left:calc(50% + 44px);top:66%;transform:translateY(-50%);font-size:11px;font-weight:800;color:var(--mut);white-space:nowrap}
+.cw-files{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);display:flex;gap:12px;perspective:800px}
+.cw-file{width:clamp(84px,19vw,118px);padding:10px 8px;border-radius:14px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);transform:rotateY(90deg) translateY(16px);opacity:0;transition:transform .8s cubic-bezier(.2,1.3,.3,1),opacity .4s;box-shadow:var(--shadow)}
+.cw-file.in{transform:none;opacity:1}
+.cw-file b{display:block;font-size:20px}
+.cw-file span{display:block;font-size:11px;font-weight:700;margin-top:3px;line-height:1.3}
+.cw-file small{display:block;font-size:10px;color:var(--mut)}
+.cw-ctl{display:flex;flex-direction:column}
+.cw-presets{display:flex;flex-direction:column;gap:6px;padding:14px 14px 4px}
+.cw-presets button{text-align:left;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.25s}
+.cw-presets button small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+.cw-presets button[aria-pressed=true]{border-color:rgba(111,242,185,.6);background:rgba(111,242,185,.1)}
+.cw-row{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.cw-row .sw{margin-left:auto}
+.cw-log{list-style:none;margin:0 14px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);min-height:150px;max-height:190px;overflow:auto;font-size:12px;display:flex;flex-direction:column;gap:5px}
+.cw-log li{animation:swap .4s cubic-bezier(.2,.8,.2,1)}
+.cw-log li.s{color:var(--sky)}.cw-log li.ok{color:var(--mint)}.cw-log li.m{color:var(--mut)}
+.cw-chat{margin:10px 14px 0;padding:10px 12px;border-radius:12px;background:rgba(143,211,255,.08);border:1px dashed rgba(143,211,255,.35);font-size:12px;display:none}
+.cw-chat.show{display:block;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.cw-vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.cw-vs .glass{padding:18px}
+.cw-vs h4{font-size:16px;margin:8px 0 6px}
+.cw-vs ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12.8px;color:var(--mut)}
+.cw-vs li b{color:var(--txt)}
+@media (max-width:1050px){.cw-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.cw-stage{height:520px}.cw-lane{width:31%;padding:8px}.cw-lane .task{font-size:10.5px}.cw-lane .who{font-size:11px}.cw-vs{grid-template-columns:1fr}.cw-files{gap:6px}}
+</style>
+<style>.cmp{grid-template-columns:repeat(4,1fr)}.docks{grid-template-columns:repeat(5,1fr)}@media (max-width:1250px){.cmp{grid-template-columns:repeat(2,1fr)}}@media (max-width:1050px){.docks{grid-template-columns:repeat(2,1fr)}}@media (max-width:600px){.cmp{grid-template-columns:1fr}}@media (max-width:1500px){.logo .logo-t{display:none}}</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-modal="true" aria-label="메가존 은하 인트로">
+  <canvas id="galaxy" aria-label="메가존클라우드 은하 3D 애니메이션" role="img"></canvas>
+  <div class="ig-vign" aria-hidden="true"></div>
+  <div class="ig-top">
+    <span class="ig-brand"><i aria-hidden="true"></i>MEGAZONE GALAXY</span>
+    <div class="ig-topr">
+      <button type="button" id="igSkip">건너뛰기 ↷</button>
+    </div>
+  </div>
+  <div class="ig-panel" id="igPanel" aria-live="polite"></div>
+  <div class="ig-nav">
+    <button type="button" id="igPrev" aria-label="이전 장면">‹</button>
+    <div class="ig-dots" id="igDots"></div>
+    <button type="button" id="igNext" aria-label="다음 장면">›</button>
+  </div>
+  <div class="ig-cue" id="igCue" aria-hidden="true"><span class="mouse"><i></i></span><span id="igCueT">스크롤하거나 은하를 클릭해 계속</span></div>
+  <div class="ig-hint">드래그로 둘러보기 · 스크롤 · 클릭 · ↑↓ 키로 이동 · Esc 건너뛰기</div>
+  <div class="ig-flash" id="igFlash" aria-hidden="true"></div>
+</div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="bgfx" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div id="demoWarp" aria-hidden="true"></div>
+<header>
+  <div class="hwrap">
+    <div class="logo"><i></i><span class="logo-t">What Each AI Can Do</span></div>
+    <nav class="steps" aria-label="섹션">
+      <a href="#s0"><b>✦</b>핵심</a>
+      <a href="#s1"><b>1</b>Copilot</a>
+      <a href="#scw"><b>2</b>Cowork</a>
+      <a href="#s2"><b>3</b>Code</a>
+      <a href="#s3"><b>4</b>Autopilot</a>
+      <a href="#s4"><b>5</b>어떤 AI?</a>
+      <a href="#s5"><b>6</b>Ignite 2026</a>
+      <a href="#cmp"><b>★</b>한눈에</a>
+    </nav>
+    <button type="button" class="replay" data-replay>🌌 은하 인트로</button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<main>
+<section class="hero" id="top">
+  <div class="reveal">
+    <span class="eyebrow"><span class="dot"></span>Megazone Cloud · AI Capability Map</span>
+    <h1>네 가지 방식,<br><span class="grad">각자 잘하는 일</span>이 다릅니다</h1>
+    <p class="lead"><b>M365 Copilot</b>은 업무 맥락을 이해해 바로 답하고, <b>Cowork</b>는 여러 단계 작업을 맡아 끝까지 해 오고, <b>Code</b>는 말로 도구를 만들고, <b>Autopilot</b>(데스크톱 버전 <b>Scout</b>)은 목표를 주면 계속 일합니다. 마지막에는 <b>Ignite 2026 핵심 발표</b>를 모아 두었습니다.</p>
+    <div class="flow">
+      <a href="#s0"><span class="n" style="background:linear-gradient(135deg,var(--c1),var(--c3))">✦</span><span>Keynote<small>세 개의 기둥</small></span></a>
+      <a href="#s1"><span class="n" style="background:var(--c1)">01</span><span>M365 Copilot<small>Understand · 이해와 결과물</small></span></a>
+      <a href="#scw"><span class="n" style="background:var(--mint)">02</span><span>Cowork<small>Delegate · 맡기고 완성받기</small></span></a>
+      <a href="#s2"><span class="n" style="background:var(--c2)">03</span><span>Code<small>Build · 도구 만들기</small></span></a>
+      <a href="#s3"><span class="n" style="background:var(--c3)">04</span><span>Autopilot · Scout<small>Operate · 지속 실행</small></span></a>
+      <a href="#s5"><span class="n" style="background:linear-gradient(135deg,var(--c1),var(--c3))">06</span><span>Ignite 2026<small>엑기스 모음집</small></span></a>
+    </div>
+    <p class="disclaimer">※ 2026년 12월 기준 Microsoft 공식 문서와 공개 자료를 바탕으로 정리했습니다. Code·Autopilot·Scout는 Frontier/Preview 단계라 기능과 제공 범위가 바뀔 수 있습니다. 화면은 실제 제품 UI가 아닌 개념 시각화입니다.</p>
+  </div>
+  <div class="stage3d reveal" aria-hidden="true">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="core"></div>
+    <div class="orbit">
+      <div class="ocard" style="--i:0"><div class="t" style="color:var(--c1)">01 · M365 COPILOT</div><h4>Understand</h4><p>메일·회의·채팅·파일 맥락으로 답과 결과물을</p><div class="bar" style="background:var(--c1)"></div></div>
+      <div class="ocard" style="--i:1"><div class="t" style="color:var(--mint)">02 · COWORK</div><h4>Delegate</h4><p>여러 단계 작업을 맡기면 완성 결과물로</p><div class="bar" style="background:var(--mint)"></div></div>
+      <div class="ocard" style="--i:2"><div class="t" style="color:var(--c2)">03 · CODE</div><h4>Build</h4><p>설명하면 앱·대시보드·도구가 완성</p><div class="bar" style="background:var(--c2)"></div></div>
+      <div class="ocard" style="--i:3"><div class="t" style="color:var(--c3)">04 · AUTOPILOT · SCOUT</div><h4>Operate</h4><p>목표를 주면 백그라운드에서 계속</p><div class="bar" style="background:var(--c3)"></div></div>
+    </div>
+  </div>
+</section>
+<section id="s0">
+  <div class="shead reveal"><div class="snum">✦</div><div>
+    <span class="tag" style="background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3))">Ignite 2026 Keynote · Satya Nadella · 11.17</span>
+    <h2>Frontier Ecosystem을 받치는 <span class="grad">세 개의 기둥</span></h2>
+    <p>Ignite 2026의 모든 발표는 <b>Human Ambition(사람) · Intelligence(지능) · Trust(신뢰)</b> 세 기둥 중 하나에 속합니다. 기둥을 누르거나 드래그해 돌려 보세요.</p></div></div>
+  <div class="fe-two">
+    <div class="glass reveal"><span class="num">1</span><div><b>기하급수로 커지는 AI 역량을 어떻게 활용할 것인가</b><p>새로운 역량을 실제 성과와 사람·조직·사회의 새로운 지렛대로 바꾸는 일</p></div></div>
+    <div class="glass reveal"><span class="num">2</span><div><b>그 역량이 가져올 결과에 대응할 능력을 어떻게 갖출 것인가</b><p>조직 안에 통제·관측·대응 역량을 함께 쌓는 일</p></div></div>
+  </div>
+  <div class="fe-grid reveal">
+    <div class="glass">
+      <div class="ptitle">🏛️ The Frontier Ecosystem <span class="sp mono" style="text-transform:none;letter-spacing:0" id="feLbl">3 pillars</span></div>
+      <div class="fe-stage" id="feStage" role="img" aria-label="Human Ambition, Intelligence, Trust 세 기둥과 Frontier Ecosystem 지붕 3D 시각화">
+        <div class="fe-world" id="feWorld">
+          <div class="fe-base"></div><div class="fe-step"></div>
+          <div class="fe-col" data-p="0" style="--pc:#8fd3ff;--x:translateX(-150px);--dl:.1s;transform:translateX(-150px)"><div class="fc f1"><span class="vt">HUMAN</span></div><div class="fc f2"></div><div class="fc f3"></div><div class="fc f4"></div><div class="cap"></div><div class="fe-orb">🙋</div></div>
+          <div class="fe-col" data-p="1" style="--pc:#b9a6ff;--x:translateX(0px);--dl:.35s;transform:translateX(0px)"><div class="fc f1"><span class="vt">INTELLIGENCE</span></div><div class="fc f2"></div><div class="fc f3"></div><div class="fc f4"></div><div class="cap"></div><div class="fe-orb">🧠</div></div>
+          <div class="fe-col" data-p="2" style="--pc:#ff9ecb;--x:translateX(150px);--dl:.6s;transform:translateX(150px)"><div class="fc f1"><span class="vt">TRUST</span></div><div class="fc f2"></div><div class="fc f3"></div><div class="fc f4"></div><div class="cap"></div><div class="fe-orb">🛡️</div></div>
+          <div class="fe-roof"><div class="rt"></div><div class="rf">FRONTIER ECOSYSTEM</div></div>
+        </div>
+      </div>
+      <div class="fe-tabs" role="group" aria-label="기둥 선택">
+        <button type="button" data-p="0" style="--pc:#8fd3ff" aria-pressed="true">🙋 Human Ambition</button>
+        <button type="button" data-p="1" style="--pc:#b9a6ff" aria-pressed="false">🧠 Intelligence</button>
+        <button type="button" data-p="2" style="--pc:#ff9ecb" aria-pressed="false">🛡️ Trust</button>
+      </div>
+    </div>
+    <div class="glass fe-detail" id="feDetail" aria-live="polite"></div>
+  </div>
+
+  <div class="fe-trust">
+    <div class="glass fe-lab reveal">
+      <span class="tag" style="background:var(--c3);align-self:flex-start">TRUST LAB</span>
+      <h4>"인텔리전스의 공급과 권한을 분리하라"</h4>
+      <p>모델 내부는 완전히 이해할 수 없고, 모델이 스스로에 대해 하는 말도 그대로 믿을 수 없습니다. 그래서 AI를 믿는 대신, 사람 직원에게 출입 권한을 주고 업무 기록을 남기듯 <b>통제 장치</b>를 켜 둡니다. 스위치를 켜 보세요.</p>
+      <div class="fe-sw" id="feSw">
+        <button type="button" aria-pressed="false" data-k="0"><i></i><span>권한을 직접 정하기<small>무엇에 접근하고 무엇을 할 수 있는지 회사가 정함 · Agent 365</small></span></button>
+        <button type="button" aria-pressed="false" data-k="1"><i></i><span>한 일을 기록하고 보기<small>모든 계층에서 관측 가능 · 비용까지 설명 · Business Analytics</small></span></button>
+        <button type="button" aria-pressed="false" data-k="2"><i></i><span>문제가 생기면 멈추기<small>위험 탐지와 차단 · Perception · 사람의 승인</small></span></button>
+      </div>
+    </div>
+    <div class="glass fe-viz reveal">
+      <div class="fe-shield"><div class="rg r1"></div><div class="rg r2"></div><div class="rg r3"></div><div class="ag">🤖</div></div>
+      <div class="fe-meter" aria-hidden="true"><span id="feMeter"></span></div>
+      <div class="fe-verdict" id="feVerdict" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="glass fe-time reveal" id="feTime">
+    <h4>📜 키노트 메시지의 진화 · 2022 → 2026</h4>
+    <p>앞선 메시지를 버리는 교체가 아니라, 성취의 조건을 하나씩 더해 가는 축적입니다.</p>
+    <div class="fe-track" id="feTrack"></div>
+    <p class="fe-src">출처: Microsoft Source 공식 발표(2026.11.17) · Satya Nadella Ignite 2026 키노트 트랜스크립트 · Microsoft Korea Azure Tech Blog 키노트 정리 · 사내 Ignite 2026 리캡 자료(ABS). 한글 소제목은 공식 영문을 번역한 것입니다.</p>
+  </div>
+</section>
+<section id="s1">
+  <div class="shead reveal"><div class="snum">01</div><div>
+    <span class="tag" style="background:var(--c1)">M365 Copilot · Chat · Assist</span>
+    <h2>지금 묻고, <span class="grad">바로 받는다</span></h2>
+    <p>업무 맥락(메일·회의·채팅·파일)을 근거로 답하고, 문서·표·발표 자료 같은 결과물을 만듭니다. 3D 카드를 드래그하거나 화살표·카드를 눌러 기능을 살펴보세요.</p></div></div>
+  <div class="s1grid reveal">
+    <div class="glass">
+      <div class="ptitle">🧠 Capability Carousel <span class="sp" id="carCount"></span></div>
+      <div class="carwrap" id="carwrap">
+        <div class="carfloor"></div><div class="cyl" id="cyl"></div>
+        <div class="carctl"><button type="button" id="carPrev" aria-label="이전 기능">‹</button><div class="dots" id="carDots"></div><button type="button" id="carNext" aria-label="다음 기능">›</button></div>
+      </div>
+    </div>
+    <div class="glass detail" id="carDetail" aria-live="polite"></div>
+  </div>
+  <div class="demo-entry reveal">
+    <div class="demo-copy"><small>INTERACTIVE DEMO · OUTLOOK</small><h3>M365 Copilot으로 메일 업무를 직접 경험해 보세요</h3><p>메일 요약부터 질문, 후속 조치와 회의 예약까지 Outlook 시나리오를 따라갑니다.</p></div>
+    <button class="btn" type="button" data-demo="ClickThrough_All/CopilotOutlook_Demo_v1.html"><span>✦ M365 Copilot in Outlook 데모보기</span></button>
+  </div>
+</section>
+<section id="scw">
+  <div class="shead reveal"><div class="snum">02</div><div>
+    <span class="tag" style="background:var(--mint)">M365 Copilot · Cowork · Delegate</span>
+    <h2>맡기면, <span class="grad">끝까지 해 온다</span></h2>
+    <p>Chat이 "묻고 바로 받는" 일이라면, Cowork는 <b>여러 단계 작업을 정의해 맡기면 끝까지 실행해 완성된 결과물로 돌려주는</b> 위임형 작업입니다. 작업을 하나 고르고 "Cowork에 맡기기"를 눌러 보세요.</p></div></div>
+  <div class="cw-grid reveal">
+    <div class="glass">
+      <div class="ptitle">🧩 Delegation Flow <span class="sp mono" id="cwState" style="text-transform:none;letter-spacing:0">ready</span></div>
+      <div class="cw-stage" id="cwStage">
+        <div class="cw-scene" id="cwScene">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="cwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#6ff2b9"/></linearGradient></defs>
+            <path data-seg="a0" d="M50 17 C50 28,17 26,17 36"/><path data-seg="a1" d="M50 17 L50 36"/><path data-seg="a2" d="M50 17 C50 28,83 26,83 36"/>
+            <path data-seg="b0" d="M17 50 C17 60,50 56,50 62"/><path data-seg="b1" d="M50 50 L50 62"/><path data-seg="b2" d="M83 50 C83 60,50 56,50 62"/>
+            <path data-seg="c" d="M50 72 L50 82"/>
+          </svg>
+          <div class="cw-node cw-goal" id="cwGoal"><small>🎯 GOAL · 맡길 작업</small><div class="gt" id="cwGoalT"></div></div>
+          <div class="cw-node cw-lane l0"><div class="who"><i>A</i><span class="nm"></span></div><span class="mdl">Auto</span><div class="task"></div><div class="cw-bar"><span></span></div></div>
+          <div class="cw-node cw-lane l1"><div class="who"><i>B</i><span class="nm"></span></div><span class="mdl">Auto</span><div class="task"></div><div class="cw-bar"><span></span></div></div>
+          <div class="cw-node cw-lane l2"><div class="who"><i>C</i><span class="nm"></span></div><span class="mdl">Auto</span><div class="task"></div><div class="cw-bar"><span></span></div></div>
+          <div class="cw-node cw-merge" id="cwMerge" aria-hidden="true">🧩</div>
+          <div class="cw-mlbl">통합 · 검토</div>
+          <div class="cw-files" id="cwFiles"></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass cw-ctl">
+      <div class="ptitle">🗂️ 작업 고르기 · 위임하기</div>
+      <div class="cw-presets" id="cwPresets" role="group" aria-label="위임할 작업 선택"></div>
+      <div class="cw-row"><span>⚡ Fast mode <small style="font-weight:500;color:var(--dim)">(어려운 작업을 더 빠르게)</small></span><button type="button" class="sw" id="cwFast" role="switch" aria-checked="false" aria-label="Fast mode"></button></div>
+      <div class="cw-chat" id="cwChat">💬 <b>Chat</b> · 이 요청은 여러 단계가 필요한 작업이에요. <b>Cowork로 넘겨서</b> 끝까지 진행할까요? → 네, 맡길게요</div>
+      <ul class="cw-log" id="cwLog" aria-live="polite"><li class="m">작업을 고르고 "Cowork에 맡기기"를 눌러 시작하세요.</li></ul>
+      <div class="ctrl">
+        <button class="btn" type="button" id="cwRun" style="background:linear-gradient(135deg,var(--c1),var(--mint))">▶ Cowork에 맡기기</button>
+        <button class="btn ghost" type="button" id="cwReset">↺ 초기화</button>
+      </div>
+    </div>
+  </div>
+  <div class="caps">
+    <div class="glass reveal"><h5>🧭 여러 단계 위임</h5><p>작업을 정의하면 계획을 세우고 단계별로 끝까지 실행해 완성 결과물로 돌려줍니다.</p></div>
+    <div class="glass reveal"><h5>🎛️ Auto 모델 라우팅</h5><p>단계마다 맞는 모델과 추론 강도를 자동으로 고릅니다. 정책이 허용하면 모델을 직접 선택할 수도 있습니다.</p></div>
+    <div class="glass reveal"><h5>🧩 서브에이전트 병렬 처리</h5><p>복잡한 작업을 여러 서브에이전트가 나눠 동시에 처리하고 하나로 합칩니다.</p></div>
+    <div class="glass reveal"><h5>📄 편집 가능한 결과물</h5><p>Word·Excel·PowerPoint 파일로 받아 Office에서 바로 이어서 다듬을 수 있습니다.</p></div>
+  </div>
+  <div class="demo-entry reveal">
+    <div class="demo-copy"><small>INTERACTIVE DEMO · COWORK OFFICE</small><h3>여러 단계의 업무를 Word, Excel, PowerPoint로 끝내 보세요</h3><p>하나의 요청에서 3종 파일 제작, 검토, 공유, 미팅 생성까지 이어지는 Cowork 시나리오입니다.</p></div>
+    <button class="btn" type="button" style="background:linear-gradient(135deg,var(--c1),var(--mint))" data-demo="ClickThrough_All/CopilotCowork_Office_Demo_v1.html"><span>✦ M365 Copilot Cowork 데모보기</span></button>
+  </div>
+  <div class="cw-vs">
+    <div class="glass reveal"><span class="tag" style="background:var(--c1)">💬 Chat · Assist</span><h4>지금 묻고, 바로 받는다</h4>
+      <ul><li><b>이럴 때:</b> 짧은 질문, 요약, 메일 초안</li><li><b>방식:</b> 한 번 묻고 한 번 답 받기</li><li><b>결과:</b> 답변·초안</li></ul></div>
+    <div class="glass reveal"><span class="tag" style="background:var(--mint)">🧩 Cowork · Delegate</span><h4>맡기면, 끝까지 해 온다</h4>
+      <ul><li><b>이럴 때:</b> 조사 → 분석 → 문서화처럼 단계가 많은 일</li><li><b>방식:</b> 목표만 정의하고 위임, 중간 과정 검토 가능</li><li><b>결과:</b> 완성된 문서·표·발표 자료</li></ul></div>
+  </div>
+  <div class="prompt reveal" style="margin-top:18px"><span class="lbl">COWORK PROMPT 예시</span><button class="copy" type="button" data-copy="pcw">복사</button><span id="pcw">이번 달 [Inventory] 메일과 첨부된 재고 파일을 모두 취합해줘. 법인별 제출 현황과 지연 원인을 분석해서 요약 Excel 1개와 경영진 보고용 PowerPoint 3장을 만들어줘. 미제출 법인은 별도로 표시하고, 각 수치의 출처 메일을 함께 남겨줘.</span></div>
+  <p class="note5">※ Home(Chat + Cowork)은 Ignite 2026에서 GA, Auto 모델 라우팅·서브에이전트·Fast mode는 Ignite 2026 Cowork 업데이트로 발표된 내용입니다. 위 흐름과 모델 표시는 개념 시각화이며 실제 제품 UI가 아닙니다.</p>
+</section>
+<section id="s2">
+  <div class="shead reveal"><div class="snum">03</div><div>
+    <span class="tag" style="background:var(--c2)">Code</span>
+    <h2>말로 설명하면 <span class="grad">도구가 만들어진다</span></h2>
+    <p>원하는 결과를 문장으로 설명하면 Code가 코드를 쓰고, 미리보기를 보여주고, 대화로 고쳐 나갑니다. "빌드 실행"을 눌러 레이어가 쌓이는 과정을 보세요.</p></div></div>
+  <div class="s2grid reveal">
+    <div class="glass">
+      <div class="ptitle">🏗️ Build Stack <span class="sp mono" id="buildState" style="text-transform:none;letter-spacing:0">idle</span></div>
+      <div class="stackwrap"><div class="stack" id="stack">
+        <div class="layer l0" style="--z:0"><div class="inner"></div><span class="ll" style="color:var(--c1)">① PROMPT</span></div>
+        <div class="layer l1" style="--z:1"><div class="inner"></div><span class="ll" style="color:var(--c2)">② CODE</span></div>
+        <div class="layer l2" style="--z:2"><div class="inner"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ll" style="color:var(--c3)">③ PREVIEW</span></div>
+        <div class="layer l3" style="--z:3"><div class="inner">🚀</div><span class="ll" style="color:var(--mint)">④ RUN · SHARE</span></div>
+      </div></div>
+    </div>
+    <div class="glass ide">
+      <div class="ptitle">💬 Code · 대화와 결과</div>
+      <div class="phase" id="phase"><div>Prompt</div><div>Code</div><div>Preview</div><div>Run</div></div>
+      <div class="tabs"><span class="on" id="tabName">prompt.txt</span></div>
+      <pre class="codebox" id="codebox" aria-live="polite"><span class="cm">// "빌드 실행"을 눌러 시작하세요</span></pre>
+      <div class="ctrl"><button class="btn" type="button" id="build">▶ 빌드 실행</button><button class="btn ghost" type="button" id="buildReset">↺ 초기화</button></div>
+    </div>
+  </div>
+  <div class="caps">
+    <div class="glass reveal"><h5>🗣️ 말로 앱 만들기</h5><p>웹앱·대시보드·사내 도구를 자연어 설명으로 만듭니다.</p></div>
+    <div class="glass reveal"><h5>👀 미리보기 · 대화로 수정</h5><p>결과를 보면서 "이 부분 바꿔줘"처럼 말로 다듬습니다.</p></div>
+    <div class="glass reveal"><h5>⚙️ GitHub Copilot 기반 기술</h5><p>GitHub Copilot과 같은 기반 기술을 사용합니다.</p></div>
+    <div class="glass reveal"><h5>🛡️ 안전한 실행 · 공유</h5><p>Copilot Managed Runtime이 앱 호스팅과 관리를 맡습니다.</p></div>
+  </div>
+  <div class="prompt reveal" style="margin-top:18px"><span class="lbl">CODE PROMPT 예시</span><button class="copy" type="button" data-copy="p2">복사</button><span id="p2">첨부한 Excel로 법인별 재고 제출 현황을 보여주는 웹 대시보드를 만들어줘. 상태별 색상 카드, 제출률 게이지, 지연 법인만 보기 필터를 넣고, 파스텔 톤으로 디자인해줘.</span></div>
+</section>
+<section id="s3">
+  <div class="shead reveal"><div class="snum">04</div><div>
+    <span class="tag" style="background:var(--c3)">Autopilot (Cloud) · Scout (Desktop)</span>
+    <h2>목표를 주면 <span class="grad">계속 일한다</span></h2>
+    <p>Autopilot은 클라우드에서, Scout는 내 PC에서 실행되는 개인 에이전트입니다. 위쪽 토글로 둘을 바꾸고, 궤도의 노드를 눌러 각각 무엇을 할 수 있는지 확인하세요. <b>PC 전원</b>을 끄면 차이가 보입니다.</p></div></div>
+  <div class="demo-entry reveal">
+    <div class="demo-copy"><small>DEMO REPLACEMENT NOTICE · SCOUT</small><h3>Autopilot 데모는 현재 Scout 시나리오로 대체됩니다</h3><p>Autopilot의 목표 실행 경험을 PC에서 수행하는 Scout 여행 업무 데모로 미리 살펴봅니다.</p></div>
+    <button class="btn" type="button" style="background:linear-gradient(135deg,var(--c3),var(--lav))" data-demo="ClickThrough_All/Scout_Trip_Demo_v1.html"><span>✦ Scout 데모보기</span></button>
+  </div>
+  <div class="s3grid reveal" style="margin-top:18px">
+    <div class="glass"><div class="hubwrap" id="hubwrap">
+      <canvas id="hub" role="img" aria-label="에이전트 기능 궤도 시각화"></canvas>
+      <div class="hubtop">
+        <div class="seg" role="group" aria-label="에이전트 선택"><button type="button" class="on" data-mode="ap">☁️ Autopilot</button><button type="button" data-mode="sc">💻 Scout</button></div>
+        <div class="pwr"><span>PC 전원</span><button type="button" class="sw" id="pwr" role="switch" aria-checked="true" aria-label="PC 전원"></button></div>
+      </div>
+      <div class="hubmsg" id="hubmsg" aria-live="polite"></div>
+    </div></div>
+    <div class="glass detail" id="hubDetail" aria-live="polite"></div>
+  </div>
+  <div class="flipgrid">
+    <button type="button" class="flip reveal" aria-label="Autopilot 카드 뒤집기"><div class="fi">
+      <div class="f"><span class="tag" style="background:var(--c3);align-self:flex-start">☁️ AUTOPILOT</span><h4>클라우드 기반 상시 에이전트</h4><p>자체 업무용 ID·메모리·컴퓨터·작업 공간을 가진 개인 에이전트. 한 사람당 하나입니다.</p><span class="hint">↻ 눌러서 제약 사항 보기</span></div>
+      <div class="f bk"><h4>꼭 알아둘 점</h4><ul><li>• 사용자가 접근할 수 있는 데이터 범위를 넓히지 않음</li><li>• Copilot 라이선스와 별도로 Copilot Credits 사용량 과금</li><li>• 관리자 활성화 + 지출 정책 필요, 기본값은 꺼짐</li><li>• 처음에는 미국의 자격 있는 고객부터 제공</li></ul><span class="hint">↻ 다시 눌러 앞면</span></div>
+    </div></button>
+    <button type="button" class="flip reveal" aria-label="Scout 카드 뒤집기"><div class="fi">
+      <div class="f"><span class="tag" style="background:var(--c2);align-self:flex-start">💻 SCOUT</span><h4>PC에서 실행되는 데스크톱 앱</h4><p>Windows·macOS 앱으로 로컬 파일, 셸 명령, 브라우저 자동화까지 다룹니다. Autopilot의 이전 버전입니다.</p><span class="hint">↻ 눌러서 제약 사항 보기</span></div>
+      <div class="f bk"><h4>꼭 알아둘 점</h4><ul><li>• Frontier 등록, Intune 정책, 관리자 승인 필요</li><li>• 민감한 작업은 사용자 승인 후 실행</li><li>• PC가 꺼졌을 때의 동작은 공식 문서에서 확인하지 못함</li><li>• Microsoft는 이 기능을 클라우드 Autopilot으로 발전시키는 중</li></ul><span class="hint">↻ 다시 눌러 앞면</span></div>
+    </div></button>
+  </div>
+</section>
+<section id="s4">
+  <div class="shead reveal"><div class="snum">05</div><div>
+    <span class="tag" style="background:var(--mint)">Which AI?</span>
+    <h2>이 일엔 <span class="grad">어떤 AI</span>를 쓸까?</h2>
+    <p>업무를 하나 고르면, 가장 잘 맞는 AI로 날아갑니다. 판단 기준은 <b>바로 답을 받을 일</b>인지, <b>여러 단계를 맡길 일</b>인지, <b>계속 쓸 도구</b>가 필요한지, <b>계속 돌아가야 하는 일</b>인지입니다.</p></div></div>
+  <div class="glass router reveal" id="router">
+    <div class="chips" id="chips"></div>
+    <div class="docks" id="docks">
+      <div class="dock" data-t="cp" style="--hc:var(--c1)"><div class="di">🧠</div><b>M365 Copilot</b><small>Chat · 즉답</small></div>
+      <div class="dock" data-t="cw" style="--hc:var(--mint)"><div class="di">🧩</div><b>Cowork</b><small>여러 단계 위임</small></div>
+      <div class="dock" data-t="cd" style="--hc:var(--c2)"><div class="di">🏗️</div><b>Code</b><small>앱 · 도구</small></div>
+      <div class="dock" data-t="ap" style="--hc:var(--c3)"><div class="di">☁️</div><b>Autopilot</b><small>클라우드 · 지속 실행</small></div>
+      <div class="dock" data-t="sc" style="--hc:var(--amber)"><div class="di">💻</div><b>Scout</b><small>데스크톱 · 로컬 작업</small></div>
+    </div>
+    <div class="answer" id="answer" aria-live="polite"><h4>👆 위에서 업무를 하나 골라 보세요</h4><p>업무에 맞는 AI와 그 이유가 여기에 표시됩니다.</p></div>
+  </div>
+</section>
+<!-- ================= 05 IGNITE 2026 ESSENTIALS ================= -->
+<section id="s5">
+  <div class="shead reveal">
+    <div class="snum">06</div>
+    <div>
+      <span class="tag" style="background:linear-gradient(135deg,var(--c1),var(--c3))">Ignite 2026 · Nov 17–20</span>
+      <h2>Ignite 2026 <span class="grad">엑기스 모음집</span></h2>
+      <p>Copilot은 이제 "일의 새로운 OS"를 지향합니다. 네 가지 업무 모드, 제공 단계 변화, 꼭 알아야 할 발표를 한곳에 모았습니다. 큐브를 돌려 보고, 카드를 눌러 뒤집어 보세요.</p>
+    </div>
+  </div>
+
+  <!-- 4 modes cube -->
+  <div class="s5top">
+    <div class="glass reveal cubebox">
+      <div class="ptitle">🧊 Modes of Work <span class="sp mono" style="text-transform:none;letter-spacing:0" id="cubeLbl">ASSIST</span></div>
+      <div class="cubestage" id="cubestage">
+        <div class="cube" id="cube">
+          <div class="face f0" style="--fc:var(--c1)"><small>ASSIST</small><b>Chat</b><span>묻고 바로 답 받기</span></div>
+          <div class="face f1" style="--fc:var(--mint)"><small>DELEGATE</small><b>Cowork</b><span>여러 단계 작업 위임</span></div>
+          <div class="face f2" style="--fc:var(--c2)"><small>BUILD</small><b>Code</b><span>말로 앱·도구 만들기</span></div>
+          <div class="face f3" style="--fc:var(--c3)"><small>AUTOMATE</small><b>Autopilot</b><span>목표를 주면 계속 실행</span></div>
+          <div class="face ftop"></div><div class="face fbot"></div>
+        </div>
+        <div class="cubeshadow"></div>
+      </div>
+      <div class="cubebtns" role="group" aria-label="업무 모드 선택">
+        <button type="button" class="on" data-f="0">Assist</button><button type="button" data-f="1">Delegate</button><button type="button" data-f="2">Build</button><button type="button" data-f="3">Automate</button>
+      </div>
+    </div>
+    <div class="glass reveal shift">
+      <div class="ptitle">📈 제공 단계 변화 · 9/25 → Ignite 11/17</div>
+      <div class="shiftlist" id="shiftlist"></div>
+      <p class="shnote">Code는 2026년 12월 GA 예정으로 발표되었습니다. 테넌트별 배포 시점은 다를 수 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- filters -->
+  <div class="glass reveal essbar">
+    <div class="seg" role="group" aria-label="분야 필터" id="catSeg">
+      <button type="button" class="on" data-c="all">전체</button>
+      <button type="button" data-c="cp">Copilot 경험</button>
+      <button type="button" data-c="ag">에이전트 · 플랫폼</button>
+      <button type="button" data-c="gov">거버넌스 · 비용</button>
+      <button type="button" data-c="md">모델 · 인프라</button>
+    </div>
+    <div class="seg" role="group" aria-label="상태 필터" id="stSeg">
+      <button type="button" class="on" data-s="all">모든 상태</button>
+      <button type="button" data-s="ga">GA</button>
+      <button type="button" data-s="fr">Frontier</button>
+      <button type="button" data-s="pv">Preview</button>
+    </div>
+    <span class="esscount" id="essCount" aria-live="polite"></span>
+  </div>
+  <div class="essgrid" id="essgrid"></div>
+  <p class="note5">※ 상태 표기는 Microsoft 공식 블로그·Book of News와 사내 Ignite 정리 자료 기준입니다. 일부 항목은 자료마다 표기가 달라 카드 뒷면에 확인 포인트로 남겼습니다.</p>
+</section>
+
+<section id="cmp">
+  <div class="shead reveal"><div class="snum">★</div><div>
+    <span class="tag" style="background:var(--mint)">At a glance</span>
+    <h2>한눈에 보는 <span class="grad">역할 분담</span></h2>
+    <p>네 가지 방식은 경쟁 관계가 아니라 이어 달리는 관계입니다. 하나의 업무에서 이해 → 위임 → 도구 → 지속 실행으로 바통을 넘깁니다.</p></div></div>
+  <div class="cmp">
+    <div class="glass reveal" style="--a:var(--c1)"><span class="tag" style="background:var(--c1)">01 · M365 Copilot</span><h3>지금 묻고, 바로 받는다</h3><p class="q">"이번 달 회의 결정 사항을 보고서로 만들어줘"</p>
+      <ul><li>Chat: 빠른 질문, 요약, 초안</li><li>업무 맥락(메일·회의·파일) 근거와 출처</li><li>회의 요약·액션 아이템 정리</li></ul><div class="out2">결과물 · <b>답변, 요약, 초안</b></div></div>
+    <div class="glass reveal" style="--a:var(--mint)"><span class="tag" style="background:var(--mint)">02 · Cowork</span><h3>맡기면 끝까지 해 온다</h3><p class="q">"메일 첨부를 취합해서 보고 PPT까지 만들어줘"</p>
+      <ul><li>여러 단계 작업 위임과 계획 수립</li><li>Auto 모델 라우팅 · 서브에이전트 병렬 처리</li><li>Word·Excel·PowerPoint 편집 가능한 결과물</li></ul><div class="out2">결과물 · <b>완성된 문서, 표, 발표 자료</b></div></div>
+    <div class="glass reveal" style="--a:var(--c2)"><span class="tag" style="background:var(--c2)">03 · Code</span><h3>말로 도구를 만든다</h3><p class="q">"팀이 매일 볼 대시보드가 필요해"</p>
+      <ul><li>자연어로 웹앱·대시보드·도구 제작</li><li>미리보기를 보며 대화로 수정</li><li>Managed Runtime으로 안전하게 실행·공유</li></ul><div class="out2">결과물 · <b>웹앱, 대시보드, 도구</b></div></div>
+    <div class="glass reveal" style="--a:var(--c3)"><span class="tag" style="background:var(--c3)">04 · Autopilot · Scout</span><h3>목표를 주면 계속 일한다</h3><p class="q">"매일 확인해서 정리하고, 보낼 건 나한테 물어봐"</p>
+      <ul><li>Routine으로 정기 작업 반복</li><li>Teams 1:1 채팅으로 보고·질문·승인</li><li>Scout는 로컬 파일·셸·브라우저까지</li></ul><div class="out2">결과물 · <b>지속 실행, 보고, 승인 요청</b></div></div>
+  </div>
+  <div class="glass caveat reveal"><b>⚠ 제공 상태 안내</b> · Ignite 2026 기준 Home·Office in Copilot·Copilot Managed Runtime은 GA, Code는 2026년 12월 GA 예정, Autopilot은 Frontier Public으로 배포가 시작되었습니다(관리자 활성화·지출 정책·보안 요건 필요, 처음에는 미국 고객부터). Scout는 Frontier 데스크톱 앱입니다. 실제 사용 가능 여부는 테넌트 설정과 Microsoft 공식 문서로 다시 확인하세요.</div>
+</section>
+</main>
+<footer>
+  <span>© Megazone Cloud · ABS Technical Consulting — Capability Map + Ignite 2026 Essentials</span>
+  <span>개념 시각화 · 실제 제품 UI가 아닙니다 · 2026-12 기준</span>
+</footer>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,80):ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+(function(){
+  const cv=$('#stars'),ctx=cv.getContext('2d');let W,H,pts=[];
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;pts=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3*d+.2,p:Math.random()*6}));}
+  size();addEventListener('resize',size);
+  function draw(t){ctx.clearRect(0,0,W,H);for(const s of pts){ctx.globalAlpha=.25+.55*(.5+.5*Math.sin(t/900+s.p));ctx.fillStyle='#dfe6ff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();}if(!RM)requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+})();
+/* 01 */
+const CP=[
+ {ic:'💬',k:'CHAT',t:'Chat',d:'빠른 질문 · 요약 · 초안',st:'ga',body:'질문하고 바로 답을 받는 대화형 작업에 적합합니다. 메일 회신 초안, 문서 요약, 아이디어 정리처럼 그 자리에서 끝나는 일에 씁니다.',li:['짧은 질문과 즉답','메일·문서 초안 작성','긴 문서 요약'],pr:'이 메일 스레드를 3줄로 요약하고, 정중한 회신 초안을 써줘.'},
+ {ic:'🔎',k:'GROUNDING',t:'업무 맥락 검색',d:'메일·회의·채팅·파일 근거',st:'ga',body:'사용자가 접근 권한을 가진 메일, 회의, 채팅, 파일을 근거로 답합니다. "누가, 언제, 무엇을 말했는지" 같은 질문에 출처와 함께 답합니다.',li:['권한 범위 안의 업무 데이터 활용','답변에 출처 표시','흩어진 정보를 한곳에'],pr:'지난주 Inventory 관련 메일과 회의에서 결정된 사항을 출처와 함께 정리해줘.'},
+ {ic:'🧩',k:'COWORK',t:'Cowork',d:'여러 단계 작업 위임',st:'ga',body:'작업을 정의하면 여러 단계를 끝까지 실행해 완성된 결과물을 돌려주는 위임형 작업입니다. Ignite 2026에서 Home(Chat + Cowork)이 GA가 되었습니다. 자세한 흐름은 다음 섹션 02 Cowork에서 직접 실행해 보세요.',li:['작업 목표만 정의하면 단계별로 실행','완성 결과물로 반환','Auto가 단계별 모델과 추론 강도 선택'],pr:'첨부된 재고 파일을 취합해서 법인별 요약 Excel과 경영진 보고용 PPT 3장을 만들어줘.'},
+ {ic:'📄',k:'OFFICE',t:'Office in Copilot',d:'Word · Excel · PPT 파일 생성',st:'ga',body:'결과물을 실제로 편집할 수 있는 Word, Excel, PowerPoint 파일로 만들어 줍니다. Ignite 2026에서 GA가 되었습니다.',li:['편집 가능한 Office 파일','표·차트·슬라이드 구성','팀과 함께 쓰는 파일로 이어짐'],pr:'이 회의록을 바탕으로 프로젝트 현황 보고서를 Word로 만들어줘. 목차와 액션 아이템 표를 넣어줘.'},
+ {ic:'🗓️',k:'MEETINGS',t:'회의 요약 · 액션 아이템',d:'Teams 회의 정리',st:'ga',body:'전사된 Teams 회의의 논의 내용, 결정 사항, 할 일을 정리합니다. 회의에 늦게 들어와도 지금까지의 흐름을 바로 파악할 수 있습니다.',li:['핵심 논의와 결정 사항','담당자별 액션 아이템','후속 메일 초안'],pr:'오늘 회의의 결정 사항과 담당자별 액션 아이템을 표로 정리해줘.'},
+ {ic:'📊',k:'DATA',t:'데이터 정리 · 분석',d:'메일·첨부 → 표 · JSON',st:'ga',body:'흩어진 메일과 첨부파일 내용을 구조화된 표나 JSON으로 정리합니다. 이렇게 만든 데이터는 Code나 Autopilot이 이어받아 쓸 수 있습니다.',li:['기준을 정해 분류','표·JSON 형식으로 출력','다음 도구로 넘길 데이터'],pr:'[Inventory] 메일을 법인별로 정리해서 entity, status, items, value 열이 있는 표로 만들어줘.'}
+];
+const STL={ga:['p-ga','일반 사용 가능 (GA)'],pv:['p-pv','최신 기능 · 제공 범위 확인'],chk:['p-chk','공식 문서 확인 필요']};
+const cyl=$('#cyl'),carwrap=$('#carwrap'),carDots=$('#carDots'),carDetail=$('#carDetail');
+const N1=CP.length,STEP=360/N1;let rot=0,trot=0,cur=0,carAuto=true,carIdle=null,R1=330;
+CP.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='ccard';b.dataset.i=i;b.innerHTML=`<div class="ico">${c.ic}</div><b>${esc(c.t)}</b><span>${esc(c.d)}</span><div class="k">${c.k}</div>`;cyl.appendChild(b);carDots.appendChild(document.createElement('i'));});
+const cards=$$('.ccard',cyl),dots=$$('i',carDots);
+$('#carCount').textContent=N1+' capabilities';
+function layoutCar(){R1=carwrap.clientWidth<520?210:330;cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R1}px)`);}
+function showCP(i){const c=CP[i];cards.forEach((el,j)=>el.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+  carDetail.innerHTML=`<div class="swap" style="display:flex;flex-direction:column;gap:12px"><span class="pill ${STL[c.st][0]}" style="align-self:flex-start">${STL[c.st][1]}</span><h3>${c.ic} ${esc(c.t)}</h3><p class="dsc">${esc(c.body)}</p><ul style="--a:var(--c1)">${c.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="prompt"><span class="lbl">PROMPT 예시</span><button class="copy" type="button" data-copy-text="${esc(c.pr)}">복사</button>${esc(c.pr)}</div></div>`;}
+function goCP(i){cur=((i%N1)+N1)%N1;let t=-cur*STEP;while(t-rot>180)t-=360;while(t-rot<-180)t+=360;trot=t;showCP(cur);}
+function pause1(){carAuto=false;clearTimeout(carIdle);carIdle=setTimeout(()=>carAuto=true,6000);}
+$('#carPrev').addEventListener('click',()=>{pause1();goCP(cur-1);});
+$('#carNext').addEventListener('click',()=>{pause1();goCP(cur+1);});
+let drag1=null;
+carwrap.addEventListener('pointerdown',e=>{if(e.target.closest('.carctl'))return;drag1={x:e.clientX,r:rot,m:0,t:e.target};pause1();});
+addEventListener('pointermove',e=>{if(!drag1)return;const dx=e.clientX-drag1.x;drag1.m=Math.max(drag1.m,Math.abs(dx));rot=trot=drag1.r+dx*.35;});
+addEventListener('pointerup',()=>{if(!drag1)return;const d=drag1;drag1=null;if(d.m<6){const c=d.t.closest&&d.t.closest('.ccard');if(c){goCP(+c.dataset.i);return;}}goCP(Math.round(-rot/STEP));});
+let lastAuto=0;
+(function carLoop(ts){if(carAuto&&!drag1&&!RM&&ts-lastAuto>3800){lastAuto=ts;goCP(cur+1);}if(!drag1)rot+=(trot-rot)*.08;cyl.style.transform=`translateZ(-${R1}px) rotateX(-6deg) rotateY(${rot}deg)`;requestAnimationFrame(carLoop);})(0);
+addEventListener('resize',layoutCar);layoutCar();goCP(0);
+/* 02 */
+const stack=$('#stack'),layers=$$('.layer',stack),phase=$$('#phase div'),codebox=$('#codebox'),tabName=$('#tabName'),bstate=$('#buildState');
+const BARS=[42,68,55,88,73,96];
+const CODE=[
+ ['prompt.txt','법인별 재고 제출 현황 대시보드를 만들어줘.\n- 상태별 색상 카드\n- 제출률 게이지\n- 지연 법인만 보기 필터\n- 파스텔 톤 디자인'],
+ ['app.js','<span class="kw">const</span> data = <span class="kw">await</span> load(<span class="st">"inventory.xlsx"</span>);\n<span class="kw">const</span> rate = submitted(data) / data.length;\nrenderGauge(rate);\nrenderCards(data, { palette: <span class="st">"pastel"</span> });\naddFilter(<span class="st">"지연 법인만"</span>, d =&gt; d.status !== <span class="st">"submitted"</span>);'],
+ ['preview','<span class="cm">// 미리보기 생성 완료</span>\n✓ 게이지 81.8%\n✓ 카드 11개 렌더링\n✓ 필터 작동\n\n<span class="cm">💬 "지연 법인은 빨간색으로 강조해줘" → 반영됨</span>'],
+ ['run','<span class="cm">// 실행 · 공유</span>\n✓ Managed Runtime에서 실행 중\n✓ 팀원에게 링크 공유 준비\n\n<span class="st">"말로 설명한 도구가 완성되었습니다."</span>']
+];
+let building=false,bid=0;
+function resetBuild(){bid++;building=false;stack.classList.remove('built');layers.forEach(l=>l.classList.remove('act'));phase.forEach(p=>p.className='');$$('.l2 .inner i').forEach(i=>i.style.height='10%');codebox.innerHTML='<span class="cm">// "빌드 실행"을 눌러 시작하세요</span>';tabName.textContent='prompt.txt';bstate.textContent='idle';$('#build').disabled=false;$('#build').textContent='▶ 빌드 실행';}
+async function typeHTML(html,my){codebox.innerHTML='';if(RM){codebox.innerHTML=html;return;}const tmp=document.createElement('div');tmp.innerHTML=html;const plain=tmp.textContent;
+  for(let i=0;i<=plain.length;i+=3){if(my!==bid)return;codebox.textContent=plain.slice(0,i);codebox.insertAdjacentHTML('beforeend','<span class="caret"></span>');await new Promise(r=>setTimeout(r,14));}codebox.innerHTML=html;}
+async function runBuild(){if(building)return;resetBuild();building=true;const my=bid;$('#build').disabled=true;await sleep(150);stack.classList.add('built');
+  for(let i=0;i<4;i++){if(my!==bid)return;layers.forEach((l,j)=>l.classList.toggle('act',j===i));phase.forEach((p,j)=>p.className=j<i?'ok':j===i?'on':'');tabName.textContent=CODE[i][0];bstate.textContent=['prompting…','coding…','previewing…','running ✓'][i];
+    if(i===2)$$('.l2 .inner i').forEach((el,k)=>setTimeout(()=>el.style.height=BARS[k]+'%',k*120));await typeHTML(CODE[i][1],my);await sleep(700);}
+  if(my!==bid)return;phase.forEach(p=>p.className='ok');layers.forEach(l=>l.classList.remove('act'));layers[3].classList.add('act');building=false;$('#build').disabled=false;$('#build').textContent='↻ 다시 빌드';}
+$('#build').addEventListener('click',runBuild);$('#buildReset').addEventListener('click',resetBuild);
+/* 03 */
+const HUB={
+ ap:{name:'Autopilot',sub:'Cloud',col:'#ff9ecb',props:[['실행 위치','클라우드'],['ID','자체 업무용 ID'],['개수','1인 1개'],['과금','Copilot Credits']],nodes:[
+   {ic:'📧',t:'Outlook',body:'내 것과 별도로 자체 메일함과 캘린더를 가집니다. 후속 메일 초안을 준비하고 일정을 다룹니다.'},
+   {ic:'💬',t:'Teams 1:1',body:'나와의 Teams 1:1 채팅으로 진행 상황을 알리고, 질문하고, 승인을 요청합니다.'},
+   {ic:'☁️',t:'OneDrive',body:'준비한 초안을 기존 OneDrive 폴더에 공유할 수 있습니다.'},
+   {ic:'🗂️',t:'SharePoint',body:'작업에 허용된 권한 범위 안에서 SharePoint 콘텐츠를 사용합니다. 접근 가능한 데이터 범위를 넓히지는 않습니다.'},
+   {ic:'✅',t:'To Do · Planner',body:'Microsoft To Do와 Planner의 공유 작업으로 진행 상황과 후속 조치를 추적합니다.'},
+   {ic:'🔁',t:'Routines',body:'일정, 지시 사항, 결과 전달 위치를 정해 반복 작업을 실행합니다. 접근 권한·승인 조건에 따라 기기가 꺼져 있어도 실행됩니다.'},
+   {ic:'🧩',t:'Plugins · Skills',body:'플러그인으로 다른 서비스를 연결하고, 스킬을 만들어 동료와 공유할 수 있습니다. 플러그인이나 스킬을 추가해도 데이터 접근 권한이 생기지는 않습니다.'}]},
+ sc:{name:'Scout',sub:'Desktop',col:'#b9a6ff',props:[['실행 위치','내 PC (Win·Mac)'],['형태','데스크톱 앱'],['로컬 작업','파일·셸·브라우저'],['접근','Frontier · Intune']],nodes:[
+   {ic:'📁',t:'로컬 파일',body:'PC의 로컬 파일을 읽고 씁니다. 예: data.js를 업데이트하는 작업.'},
+   {ic:'⌨️',t:'셸 명령',body:'셸 명령을 실행해 파일 처리나 스크립트 작업을 진행합니다.'},
+   {ic:'🌐',t:'브라우저 자동화',body:'브라우저를 자동으로 조작해 페이지를 열고, 이동하고, 화면을 캡처합니다.'},
+   {ic:'💬',t:'Teams',body:'Teams와 연결되어 메시지를 주고받습니다.'},
+   {ic:'📧',t:'Outlook',body:'Outlook과 연결되어 메일을 확인하고 초안을 작성합니다.'},
+   {ic:'🗂️',t:'OneDrive · SharePoint',body:'OneDrive와 SharePoint 파일을 다룹니다.'},
+   {ic:'🙋',t:'사용자 승인',body:'민감한 작업은 실행 전에 사용자 승인을 받습니다.'}]}
+};
+const hubCv=$('#hub'),hctx=hubCv.getContext('2d'),hubDetail=$('#hubDetail'),hubmsg=$('#hubmsg');
+let mode='ap',power=true,hAng=0,hTarget=null,hSel=0,hHits=[],hActive=true,hAuto=true,hIdle=null,switchT=0;
+function hubText(){const M=HUB[mode];
+  if(!power&&mode==='ap')hubmsg.innerHTML='<span style="color:var(--mint)">● PC OFF</span> · 클라우드에서 계속 실행 중';
+  else if(!power&&mode==='sc')hubmsg.innerHTML='<span style="color:var(--amber)">● PC OFF</span> · PC 앱이라 꺼졌을 때의 동작은 공식 문서 미확인';
+  else hubmsg.innerHTML=`<span style="color:${M.col}">●</span> ${M.name} · ${mode==='ap'?'클라우드 기반 상시 에이전트':'PC에서 실행되는 데스크톱 앱'}`;}
+function showHub(i){const M=HUB[mode],n=M.nodes[i];hSel=i;
+  hubDetail.innerHTML=`<div class="swap" style="display:flex;flex-direction:column;gap:12px"><span class="tag" style="background:${M.col};align-self:flex-start">${mode==='ap'?'☁️':'💻'} ${M.name.toUpperCase()}</span><h3>${n.ic} ${esc(n.t)}</h3><p class="dsc">${esc(n.body)}</p><div class="props">${M.props.map(p=>`<div><small>${esc(p[0])}</small><b>${esc(p[1])}</b></div>`).join('')}</div><p style="font-size:11.5px;color:var(--dim)">노드를 눌러 다른 기능을 확인하세요 · ${i+1}/${M.nodes.length}</p></div>`;}
+function focusNode(i){const n=HUB[mode].nodes.length;let t=Math.PI/2-i*2*Math.PI/n;const T=Math.PI*2;while(t-hAng>Math.PI)t-=T;while(t-hAng<-Math.PI)t+=T;hTarget=t;hAuto=false;clearTimeout(hIdle);hIdle=setTimeout(()=>{hAuto=true;hTarget=null;},6000);showHub(i);}
+$$('.seg button[data-mode]').forEach(b=>b.addEventListener('click',()=>{$$('.seg button[data-mode]').forEach(x=>x.classList.toggle('on',x===b));mode=b.dataset.mode;switchT=performance.now();hubText();focusNode(0);}));
+$('#pwr').addEventListener('click',()=>{power=!power;$('#pwr').setAttribute('aria-checked',power);hubText();});
+hubCv.addEventListener('click',e=>{const r=hubCv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=-1,bd=40;for(const h of hHits){const d=Math.hypot(h.x-x,h.y-y);if(d<bd&&h.z>-.2){bd=d;best=h.i;}}if(best>=0)focusNode(best);});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>hActive=e.isIntersecting)).observe(hubCv);
+function hex2rgba(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+function hubDraw(ts){requestAnimationFrame(hubDraw);if(!hActive)return;
+  const t=ts/1000,c=hubCv,d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+  const ctx=hctx;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+  const M=HUB[mode],sleepy=!power&&mode==='sc',col=sleepy?'#5a6290':M.col;
+  const k=Math.min(1,(performance.now()-switchT)/700),ease=1-Math.pow(1-k,3);
+  if(hTarget!==null)hAng+=(hTarget-hAng)*.07;else if(hAuto&&!RM&&!sleepy)hAng+=.0035;
+  const cx=w/2,cy=h*.53,Rx=Math.min(w*.4,300)*(.6+.4*ease),Ry=Rx*.36;
+  let g=ctx.createRadialGradient(cx,cy,10,cx,cy,Rx*1.25);g.addColorStop(0,hex2rgba(col,.22));g.addColorStop(1,hex2rgba(col,0));ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,Rx*1.25,Ry*1.25,0,0,7);ctx.fill();
+  for(let j=0;j<3;j++){ctx.strokeStyle=hex2rgba(col,.12+.1*(j===1));ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,Rx*(.55+j*.25),Ry*(.55+j*.25),0,0,7);ctx.stroke();}
+  const n=M.nodes.length,nodes=M.nodes.map((nd,i)=>{const a=hAng+i*2*Math.PI/n,z=Math.sin(a);return {i,nd,x:cx+Math.cos(a)*Rx,y:cy+z*Ry,z};});
+  const back=nodes.filter(p=>p.z<0).sort((a,b)=>a.z-b.z),front=nodes.filter(p=>p.z>=0).sort((a,b)=>a.z-b.z);const coreY=cy-30;
+  function drawNode(p){const s=.72+.28*(p.z+1)/2,r=24*s,sel=p.i===hSel;ctx.globalAlpha=(sleepy?.35:1)*(.45+.55*(p.z+1)/2);
+    ctx.strokeStyle=hex2rgba(col,sel?.8:.3);ctx.lineWidth=sel?2:1.2;ctx.beginPath();ctx.moveTo(cx,coreY);ctx.quadraticCurveTo((cx+p.x)/2,Math.min(coreY,p.y)-30,p.x,p.y);ctx.stroke();
+    if(!sleepy&&!RM){const q=((t*.5+p.i*.17)%1),mx=(cx+p.x)/2,my=Math.min(coreY,p.y)-30,qx=(1-q)*(1-q)*cx+2*(1-q)*q*mx+q*q*p.x,qy=(1-q)*(1-q)*coreY+2*(1-q)*q*my+q*q*p.y;ctx.fillStyle='#fff';ctx.shadowColor=col;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(qx,qy,2.4,0,7);ctx.fill();ctx.shadowBlur=0;}
+    const ng=ctx.createRadialGradient(p.x-r*.3,p.y-r*.4,2,p.x,p.y,r);ng.addColorStop(0,'#2d3a7c');ng.addColorStop(1,'#0f1638');ctx.fillStyle=ng;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+    ctx.strokeStyle=sel?'#fff':hex2rgba(col,.8);ctx.lineWidth=sel?2.5:1.5;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.stroke();
+    if(sel&&!sleepy){ctx.strokeStyle=hex2rgba(col,.5+.3*Math.sin(t*4));ctx.beginPath();ctx.arc(p.x,p.y,r+7,0,7);ctx.stroke();}
+    ctx.font=`${Math.round(20*s)}px "Segoe UI Emoji","Apple Color Emoji",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.nd.ic,p.x,p.y+1);
+    ctx.font=`${sel?800:600} ${Math.round(12*s)}px system-ui,sans-serif`;ctx.fillStyle='#eef1ff';ctx.fillText(p.nd.t,p.x,p.y+r+13);ctx.globalAlpha=1;hHits.push({i:p.i,x:p.x,y:p.y,z:p.z});}
+  hHits=[];back.forEach(drawNode);
+  const pulse=sleepy?0:Math.sin(t*2)*.06,CR=56*(1+pulse);
+  g=ctx.createRadialGradient(cx,coreY,CR*.3,cx,coreY,CR*2.4);g.addColorStop(0,hex2rgba(col,.45));g.addColorStop(1,hex2rgba(col,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,coreY,CR*2.4,0,7);ctx.fill();
+  g=ctx.createRadialGradient(cx-CR*.35,coreY-CR*.4,4,cx,coreY,CR);g.addColorStop(0,sleepy?'#8890b8':'#ffffff');g.addColorStop(.25,sleepy?'#555d88':hex2rgba(col,1));g.addColorStop(1,'#1b1650');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,coreY,CR,0,7);ctx.fill();
+  if(!sleepy&&!RM){ctx.strokeStyle=hex2rgba(col,.6);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(cx,coreY,CR*1.35,CR*.45,t*.6,0,7);ctx.stroke();}
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 15px system-ui,sans-serif';ctx.fillText(M.name,cx,coreY-6);
+  ctx.font='700 10.5px system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText(sleepy?'PAUSED?':(!power&&mode==='ap'?'☁ RUNNING':M.sub.toUpperCase()),cx,coreY+11);
+  if(!power){ctx.font='600 11px system-ui,sans-serif';ctx.fillStyle=mode==='ap'?'#6ff2b9':'#ffc46b';ctx.fillText(mode==='ap'?'💻 OFF → ☁ 계속':'💻 OFF',cx,coreY+CR+16);}
+  front.forEach(drawNode);}
+requestAnimationFrame(hubDraw);hubText();focusNode(0);hAuto=true;hTarget=null;
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+/* 04 */
+const TASKS=[
+ {q:'지난주 회의 결정 사항 요약',t:'cp',w:'Chat',r:'한 번 묻고 바로 답을 받는 일입니다. 회의·메일 맥락을 근거로 요약하는 것은 M365 Copilot Chat이 가장 빠릅니다.'},
+ {q:'메일 첨부 취합해 경영진 보고 PPT',t:'cw',w:'Delegate',r:'여러 단계(취합 → 정리 → 슬라이드)를 거치지만 결과물은 한 번 완성되면 끝납니다. Cowork에 위임하는 것이 맞습니다.'},
+ {q:'고객 메일 회신 초안 한 통',t:'cp',w:'Chat',r:'그 자리에서 끝나는 초안 작업입니다. 굳이 앱을 만들거나 계속 돌릴 필요가 없습니다.'},
+ {q:'경쟁사 3곳 조사해 비교 브리프 작성',t:'cw',w:'Delegate',r:'조사 대상이 여러 개라 서브에이전트가 나눠서 동시에 처리하고 하나의 브리프로 합치기 좋은 일입니다. Cowork에 맡기세요.'},
+ {q:'팀이 매일 볼 재고 대시보드',t:'cd',w:'Code',r:'여러 사람이 반복해서 볼 화면이 필요합니다. 필터·차트·클릭 같은 인터랙션이 중요하니 Code로 도구를 만드세요.'},
+ {q:'사내 신청서 미니 앱 프로토타입',t:'cd',w:'Code',r:'입력 → 저장 → 조회가 반복되는 도구입니다. 코드를 몰라도 말로 프로토타입을 빠르게 만들 수 있습니다.'},
+ {q:'매일 09시 미제출 법인 확인 후 리마인드 초안',t:'ap',w:'Routine',r:'매일 반복되고, 사람이 지시하지 않아도 돌아가야 하는 일입니다. Autopilot Routine으로 두고 발송은 승인받게 하세요.'},
+ {q:'매주 금요일 주간 보고서 자동 준비',t:'ap',w:'Routine',r:'일정이 정해진 반복 업무입니다. 클라우드에서 돌기 때문에 PC가 꺼져 있어도 진행될 수 있습니다.'},
+ {q:'내 PC 폴더 파일 갱신 + 브라우저 캡처',t:'sc',w:'Desktop',r:'로컬 파일 쓰기, 브라우저 자동화처럼 내 PC에서 해야 하는 일입니다. 데스크톱 앱인 Scout의 영역입니다.'}
+];
+const NAMES={cp:'M365 Copilot',cw:'Cowork',cd:'Code',ap:'Autopilot',sc:'Scout'};
+const chips=$('#chips'),router=$('#router'),answer=$('#answer');
+TASKS.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.i=i;b.textContent=k.q;chips.appendChild(b);});
+let routing=0;
+chips.addEventListener('click',async e=>{const b=e.target.closest('.chip');if(!b)return;const my=++routing,k=TASKS[+b.dataset.i];
+  $$('.chip',chips).forEach(c=>c.classList.toggle('on',c===b));$$('.dock').forEach(d=>d.classList.remove('hit'));$$('.flyer',router).forEach(f=>f.remove());
+  const dock=$(`.dock[data-t="${k.t}"]`),rr=router.getBoundingClientRect(),br=b.getBoundingClientRect(),dr=dock.getBoundingClientRect();
+  const f=document.createElement('div');f.className='flyer';f.textContent=k.q;router.appendChild(f);
+  const x0=br.left-rr.left,y0=br.top-rr.top;f.style.left=x0+'px';f.style.top=y0+'px';
+  const fw=f.offsetWidth,x1=dr.left-rr.left+dr.width/2-fw/2,y1=dr.top-rr.top+dr.height/2-14;
+  requestAnimationFrame(()=>{f.style.transform=`translate(${x1-x0}px,${y1-y0}px) scale(.55)`;});
+  await sleep(820);if(my!==routing)return;f.style.opacity='0';dock.classList.add('hit');
+  answer.innerHTML=`<div class="swap"><h4>→ ${NAMES[k.t]} <span class="pill p-ga" style="margin-left:6px">${esc(k.w)}</span></h4><p>${esc(k.r)}</p></div>`;await sleep(320);f.remove();});
+/* ================= 05 IGNITE 2026 ================= */
+(function(){
+  // cube
+  const cube=$('#cube'),stage=$('#cubestage'),btns=$$('.cubebtns button'),lbl=$('#cubeLbl');
+  const NAMES5=['ASSIST · Chat','DELEGATE · Cowork','BUILD · Code','AUTOMATE · Autopilot'];
+  let cy=0,ty=0,cx=-14,face=0,auto=true,idle=null,drag=null;
+  function setFace(i){face=((i%4)+4)%4;let t=-face*90;while(t-cy>180)t-=360;while(t-cy<-180)t+=360;ty=t;
+    btns.forEach((b,j)=>b.classList.toggle('on',j===face));lbl.textContent=NAMES5[face];}
+  function pause(){auto=false;clearTimeout(idle);idle=setTimeout(()=>auto=true,6000);}
+  btns.forEach(b=>b.addEventListener('click',()=>{pause();setFace(+b.dataset.f);}));
+  stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:cy};pause();});
+  addEventListener('pointermove',e=>{if(!drag)return;cy=ty=drag.y+(e.clientX-drag.x)*.5;});
+  addEventListener('pointerup',()=>{if(!drag)return;drag=null;setFace(Math.round(-cy/90));});
+  let last=0;
+  (function loop(ts){requestAnimationFrame(loop);
+    if(auto&&!drag&&!RM&&ts-last>3200){last=ts;setFace(face+1);}
+    if(!drag)cy+=(ty-cy)*.08;
+    cube.style.transform=`rotateX(${cx+Math.sin(ts/1600)*4}deg) rotateY(${cy}deg)`;})(0);
+  setFace(0);
+
+  // shift list
+  const SHIFT=[
+    ['Home (Chat + Cowork)','발표','GA','ga'],
+    ['Office in Copilot','Frontier Public','GA','ga'],
+    ['Code','Frontier Private','GA 예정 (12월)','fr'],
+    ['Autopilot','Frontier Private','Frontier Public','fr'],
+    ['Copilot Managed Runtime','Frontier Public','GA','ga'],
+    ['Today','Limited Private','Frontier Private','pp'],
+    ['Copilot Studio · 계정 연결 에이전트','Private Preview','Frontier Public','fr']
+  ];
+  const PL={ga:'p-ga',fr:'p-fr',pv:'p-pv',pp:'p-pp'};
+  $('#shiftlist').innerHTML=SHIFT.map((r,i)=>`<div class="shrow" style="--d:${(i*.12).toFixed(2)}s"><b>${esc(r[0])}</b><span class="pill p-pp from">${esc(r[1])}</span><span class="arr"></span><span class="pill ${PL[r[3]]} to">${esc(r[2])}</span></div>`).join('');
+
+  // essentials
+  const ESS=[
+    {c:'cp',ic:'🏠',t:'Home: Chat + Cowork',s:'ga',sl:'GA',d:'Copilot의 새 시작점. 빠른 질문은 Chat, 여러 단계 작업은 Cowork로 한곳에서.',b:['최근 활동 확인과 이어서 작업하기','Chat 요청이 더 큰 작업이면 Cowork로 넘기도록 제안'],k:''},
+    {c:'cp',ic:'📄',t:'Office in Copilot',s:'ga',sl:'GA',d:'Word·Excel·PowerPoint를 Copilot 안에서 바로 만들고 편집합니다.',b:['편집 가능한 실제 문서·통합문서·프레젠테이션 생성','팀과 함께 쓰는 파일로 바로 이어짐'],k:''},
+    {c:'cp',ic:'🧭',t:'Auto 모델 라우팅',s:'ga',sl:'Cowork 업데이트',d:'작업에 맞는 모델과 추론 강도를 Copilot이 자동으로 고릅니다.',b:['품질·속도·비용의 균형을 자동 조정','정책 허용 시 OpenAI·Anthropic 모델 직접 선택','Auto 판단에 Microsoft-Decision-1.1 사용'],k:'확인 포인트: 기능별 제공 상태는 공식 문서로 재확인'},
+    {c:'cp',ic:'🧩',t:'Cowork 서브에이전트',s:'ga',sl:'Cowork 업데이트',d:'복잡한 작업을 여러 모델의 서브에이전트가 나눠서 동시에 처리하고 하나로 합칩니다.',b:['예: 경쟁사별 조사를 병렬로 하고 한 장의 브리프로','Fast mode로 어려운 작업을 빠르게'],k:'확인 포인트: 상태 라벨은 Cowork 블로그 기준'},
+    {c:'cp',ic:'🏗️',t:'Code',s:'fr',sl:'GA 예정 · 12월',d:'말로 설명하면 앱·대시보드·도구를 만듭니다. GitHub Copilot과 같은 기반 기술.',b:['Copilot Managed Runtime(GA) 위에서 안전하게 실행','Ignite 당일 즉시 제공이 아니라 12월 GA 예정'],k:'확인 포인트: 테넌트 배포 시점 확인 후 데모'},
+    {c:'cp',ic:'☁️',t:'Autopilot',s:'fr',sl:'Frontier Public',d:'목표를 주면 백그라운드에서 계속 일하는 개인 상시 에이전트. 배포 시작.',b:['관리자 활성화 + 지출 정책 필요','Copilot Credits 사용량 과금','처음에는 미국의 자격 있는 고객부터'],k:'확인 포인트: 한국 테넌트 제공 여부 MS 확인'},
+    {c:'cp',ic:'🌅',t:'Today',s:'pp',sl:'Frontier Private',d:'오늘 챙겨야 할 일을 모아 주는 개인화 경험(브리핑·피드).',b:['모든 Frontier 고객에게 열린 상태는 아님'],k:'확인 포인트: 고객 시연 약속 금지'},
+    {c:'cp',ic:'👥',t:'Copilot Workspaces',s:'pp',sl:'Private Preview',d:'사람과 에이전트가 공유 맥락에서 함께 일하는 팀 협업 공간.',b:['공유 권한·문서 소유권·에이전트 접근 범위 설계 필요'],k:''},
+    {c:'cp',ic:'💻',t:'Hybrid intelligence (Windows)',s:'pv',sl:'Public Preview',d:'로컬 맥락·파일·동작을 Copilot과 연결합니다.',b:['Copilot on Windows 로컬 파일 관리·PC 진단은 프리뷰','구성 요소별로 상태가 다름'],k:'확인 포인트: 단일 제품명이 아님'},
+    {c:'ag',ic:'🔌',t:'Plugin Registry · Work IQ MCP',s:'ga',sl:'GA',d:'플러그인·스킬·도구·에이전트를 한 번 만들어 조직 전체에서 재사용합니다.',b:['IT가 한 번 승인하면 정책과 권한이 함께 따라감','계층 상속·레이블·감사가 붙는 비즈니스 플러그인은 Frontier'],k:''},
+    {c:'ag',ic:'🧠',t:'Microsoft IQ',s:'ga',sl:'GA',d:'Work IQ·Fabric IQ·Foundry IQ·Web IQ로 조직 맥락을 에이전트에 제공합니다.',b:['350개 이상의 커넥터','권한을 인식하는 통합 엔드포인트'],k:'확인 포인트: IQ 하위 기능별 상태는 각각 다름'},
+    {c:'ag',ic:'💼',t:'Dynamics 365 Sales · ERP 플러그인',s:'ga',sl:'GA (Book of News)',d:'계정 계획·미팅 준비·딜 인사이트, 재무·운영 업무를 Copilot과 Excel로.',b:['Cowork와 Excel에서 업무 처리'],k:'확인 포인트: 일부 자료는 Sales 플러그인을 Public Preview로 표기'},
+    {c:'ag',ic:'🤖',t:'Copilot Studio 업데이트',s:'fr',sl:'Frontier Public · GA',d:'계정을 가진 에이전트(Frontier Public), GitHub 기반 버전 관리·공동 작성(GA).',b:['에이전트가 자체 계정으로 일하는 구조','에이전트 정의를 소스 관리'],k:''},
+    {c:'ag',ic:'⚙️',t:'Foundry · Microsoft Copilot harness',s:'pv',sl:'Public Preview',d:'Microsoft가 에이전트 루프와 샌드박스를 운영하는 관리형 하네스.',b:['지식·스킬·도구만 가져오면 됨','Foundry UI·GitHub Copilot 앱·CLI·VS Code에서 작성'],k:''},
+    {c:'ag',ic:'🎙️',t:'Foundry 음성 에이전트',s:'ga',sl:'GA',d:'끼어들기·멈춤이 가능한 실시간 음성 대화를 에이전트에 추가.',b:['기존 에이전트를 다시 만들지 않고 음성 추가','전화·컨택센터 연동'],k:''},
+    {c:'ag',ic:'🔁',t:'Foundry 지속 개선 루프',s:'pv',sl:'GA + Preview',d:'운영 기록에서 반복 실패를 찾아 수정안을 테스트하고 검증합니다.',b:['Insights·멀티턴 평가 GA','Agent Optimizer는 프리뷰, 운영 에이전트를 자동 변경하지 않음'],k:''},
+    {c:'gov',ic:'🛰️',t:'Agent 365',s:'pv',sl:'GA + Preview',d:'AI 관측 플랫폼. 등록된 에이전트 5천만 개 이상.',b:['파트너 에이전트에 Entra Agent ID (Preview)','동적 에이전트 위험 보기 (Preview)','멀티 테넌트 에이전트 관리 (Public Preview)'],k:''},
+    {c:'gov',ic:'📊',t:'Agent 365 Business Analytics',s:'fr',sl:'Frontier Preview',d:'AI 지출·도입·업무 성과를 함께 보고, 비용을 예측하고 최적화를 제안합니다.',b:['토큰이 아니라 AI가 끝낸 업무로 측정','에이전트형 Q&A'],k:''},
+    {c:'gov',ic:'💳',t:'FinOps for AI',s:'ga',sl:'GA + Frontier',d:'모델 단위로 사용량과 지출을 봅니다.',b:['모델별 지출·사용 인사이트 GA','위임 접근·사용자 지정 보고·부서별 차지백은 Frontier Public'],k:''},
+    {c:'gov',ic:'🛡️',t:'Microsoft Perception · 로컬 에이전트 보안',s:'ga',sl:'GA + Preview',d:'Perception GA. Claude Code·Copilot CLI 같은 로컬 코딩 에이전트 보호도 발표.',b:['로컬 에이전트 발견·격리·접근 통제','위험한 에이전트만 제한하고 직원 권한은 유지'],k:'확인 포인트: 로컬 에이전트 보안 기능별 상태 확인'},
+    {c:'md',ic:'🧪',t:'MAI-Code-2 · Code-2-Flash',s:'pv',sl:'Preview (Foundry)',d:'Microsoft의 에이전트형 코딩 모델. Flash는 대량 처리용.',b:['보도 기준 GitHub Copilot에 제공','Foundry에서는 Code-2-Flash 프리뷰'],k:'확인 포인트: 제품별 상태가 다름'},
+    {c:'md',ic:'🎯',t:'Microsoft-Decision-1.1',s:'ga',sl:'GA',d:'작업마다 어떤 모델과 추론 강도를 쓸지 판단하는 결정 모델.',b:['Cowork의 Auto가 이 모델로 판단'],k:''},
+    {c:'md',ic:'🧱',t:'Azure Cobalt 200 VM',s:'ga',sl:'GA',d:'Microsoft의 Arm 기반 차세대 VM. 칩부터 에이전트까지 이어지는 Azure.',b:['HorizonDB 등 함께 GA'],k:''}
+  ];
+  const CATN={cp:'COPILOT 경험',ag:'에이전트 · 플랫폼',gov:'거버넌스 · 비용',md:'모델 · 인프라'};
+  const grid=$('#essgrid'),cnt=$('#essCount');let cat='all',st='all';
+  function match(e){if(cat!=='all'&&e.c!==cat)return false;if(st==='all')return true;if(st==='pv')return e.s==='pv'||e.s==='pp';return e.s===st;}
+  function render(){
+    const list=ESS.filter(match);cnt.textContent=list.length+'개 항목';
+    if(!list.length){grid.innerHTML='<div class="essempty">조건에 맞는 항목이 없습니다.</div>';return;}
+    grid.innerHTML=list.map((e,i)=>`<button type="button" class="ess" style="--d:${(i*.04).toFixed(2)}s" aria-label="${esc(e.t)} 카드 뒤집기"><div class="fi">
+      <div class="f"><div class="top"><span class="eic">${e.ic}</span><span class="pill ${PL[e.s]}">${esc(e.sl)}</span></div><h4>${esc(e.t)}</h4><p>${esc(e.d)}</p><span class="cat">${CATN[e.c]} · ↻ 눌러서 자세히</span></div>
+      <div class="f bk"><h5>KEY POINTS</h5><h4>${e.ic} ${esc(e.t)}</h4><p>${e.b.map(x=>'• '+esc(x)).join('<br>')}</p>${e.k?`<span class="chk">⚠ ${esc(e.k)}</span>`:'<span class="cat">↻ 다시 눌러 앞면</span>'}</div>
+    </div></button>`).join('');
+  }
+  grid.addEventListener('click',e=>{const c=e.target.closest('.ess');if(c)c.classList.toggle('on');});
+  grid.addEventListener('pointermove',e=>{const c=e.target.closest('.ess');if(!c||RM||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(6px)`;c.querySelectorAll('.f').forEach(f=>{f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%');});});
+  grid.addEventListener('pointerout',e=>{const c=e.target.closest('.ess');if(c&&!c.contains(e.relatedTarget))c.style.transform='';});
+  function bindSeg(id,attr,set){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{$$('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));set(b.dataset[attr]);render();}));}
+  bindSeg('catSeg','c',v=>cat=v);bindSeg('stSeg','s',v=>st=v);
+  render();
+})();
+
+/* COMMON */
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const txt=b.dataset.copyText||($('#'+b.dataset.copy)||{}).textContent||'';
+  try{await navigator.clipboard.writeText(txt);b.textContent='복사됨 ✓';}catch(_){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='복사됨 ✓';}catch(__){b.textContent='복사 실패';}ta.remove();}
+  setTimeout(()=>b.textContent='복사',1600);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(!b)return;
+  const rect=b.getBoundingClientRect(),warp=document.getElementById('demoWarp');
+  warp.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);warp.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
+  document.body.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);document.body.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
+  document.body.classList.add('demo-transition');setTimeout(()=>location.href=b.dataset.demo,RM?40:720);
+});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal').forEach(el=>ro.observe(el));
+const navs=$$('nav.steps a'),secs=['s0','s1','scw','s2','s3','s4','s5','cmp'].map(id=>document.getElementById(id));
+let autoBuilt=false;
+function onScroll(){const st=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?st/h*100:0)+'%';
+  let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)c=i;});navs.forEach((a,i)=>a.classList.toggle('on',i===c));
+  if(!autoBuilt&&$('#s2').getBoundingClientRect().top<innerHeight*.45){autoBuilt=true;runBuild();}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const intro=document.getElementById('intro');if(!intro)return;
+const returnTarget=location.hash.slice(1);
+if(['s1','scw','s3'].includes(returnTarget)){
+  intro.style.transition='none';intro.classList.add('gone');document.body.classList.remove('intro-lock');
+  const alignReturn=()=>{const html=document.documentElement,previousScrollBehavior=html.style.scrollBehavior;
+    html.style.scrollBehavior='auto';document.getElementById(returnTarget).scrollIntoView({block:'start'});
+    html.style.scrollBehavior=previousScrollBehavior;window.dispatchEvent(new Event('scroll'));};
+  alignReturn();requestAnimationFrame(()=>requestAnimationFrame(alignReturn));
+  if(document.readyState!=='complete')addEventListener('load',alignReturn,{once:true});
+  return;
+}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('galaxy'),ctx=cv.getContext('2d');
+const panel=document.getElementById('igPanel'),dotsEl=document.getElementById('igDots'),flash=document.getElementById('igFlash');
+
+/* ---------- seeded random ---------- */
+let seed=20261117;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+
+/* ---------- galaxy model ---------- */
+const R=1000,ARMS=4,STARS=[];
+const PAL=['143,211,255','185,166,255','255,158,203','225,232,255'];
+for(let i=0;i<4400;i++){
+  const r=Math.pow(rnd(),.62)*R,arm=i%ARMS,k=r/R;
+  const a=arm*2*Math.PI/ARMS+r*.0058+gauss()*.22*(1-k*.4);
+  const x=Math.cos(a)*r+gauss()*r*.05,z=Math.sin(a)*r+gauss()*r*.05,y=gauss()*(8+55*Math.exp(-r/230));
+  STARS.push({x,y,z,s:.6+rnd()*1.5*(1-k*.45),c:k<.17?'255,222,190':PAL[Math.floor(rnd()*4)],tw:rnd()*6.28});
+}
+for(let i=0;i<800;i++){const r=Math.abs(gauss())*105,a=rnd()*6.28;STARS.push({x:Math.cos(a)*r,y:gauss()*28,z:Math.sin(a)*r,s:.7+rnd()*1.3,c:'255,228,198',tw:rnd()*6.28});}
+const NEB=[];for(let i=0;i<46;i++){const r=150+rnd()*720,arm=i%ARMS,a=arm*2*Math.PI/ARMS+r*.0058+gauss()*.12;NEB.push({x:Math.cos(a)*r,y:gauss()*14,z:Math.sin(a)*r,s:110+rnd()*160,ci:Math.floor(rnd()*3)});}
+const BG=[];for(let i=0;i<700;i++){const u=rnd()*2-1,th=rnd()*6.28,s=Math.sqrt(1-u*u);BG.push({x:s*Math.cos(th),y:u,z:s*Math.sin(th),s:.3+rnd()*1.1,tw:rnd()*6.28});}
+/* constellations = partners */
+const CONS=[];
+for(let g=0;g<7;g++){
+  let ai;do{ai=Math.floor(rnd()*4400);}while(Math.hypot(STARS[ai].x,STARS[ai].z)<320||Math.hypot(STARS[ai].x,STARS[ai].z)>820);
+  const A=STARS[ai];const near=STARS.slice(0,4400).map((s,i)=>[i,(s.x-A.x)**2+(s.y-A.y)**2+(s.z-A.z)**2]).sort((p,q)=>p[1]-q[1]).slice(1,6).map(p=>p[0]);
+  const chain=[ai,...near];for(let j=0;j<chain.length-1;j++)CONS.push([chain[j],chain[j+1]]);
+}
+/* nebula sprites */
+const SPR=['143,211,255','185,166,255','255,158,203'].map(c=>{const s=document.createElement('canvas');s.width=s.height=128;const g=s.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,`rgba(${c},.55)`);gr.addColorStop(.4,`rgba(${c},.18)`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(0,0,128,128);return s;});
+
+/* ---------- vectors ---------- */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(a[0],a[1],a[2]),nrm=a=>mul(a,1/(len(a)||1));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const lerp=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+
+/* ---------- planets (M365 Copilot · Code · Autopilot) ---------- */
+const CAM4=[1500,330,1500],F4=nrm(sub([0,0,0],CAM4)),C4=add(CAM4,mul(F4,620)),RT4=nrm(cross(F4,[0,1,0])),UP4=cross(RT4,F4);
+const AIM4=add(add(C4,mul(RT4,-150)),mul(UP4,-125));
+const PLANETS=[
+  {i:0,id:'s1',name:'M365 Copilot',sub:'Assist · 묻고 바로 받기',col:'143,211,255',hex:'#8fd3ff',pos:add(add(C4,mul(RT4,-258)),mul(UP4,-8)),r:36},
+  {i:1,id:'scw',name:'Cowork',sub:'Delegate · 맡기고 완성받기',col:'111,242,185',hex:'#6ff2b9',pos:add(add(C4,mul(RT4,-86)),mul(UP4,30)),r:38},
+  {i:2,id:'s2',name:'Code',sub:'Build · 도구 만들기',col:'185,166,255',hex:'#b9a6ff',pos:add(add(add(C4,mul(RT4,86)),mul(UP4,36)),mul(F4,50)),r:42,ring:true},
+  {i:3,id:'s3',name:'Autopilot',sub:'Automate · 지속 실행',col:'255,158,203',hex:'#ff9ecb',pos:add(add(C4,mul(RT4,258)),mul(UP4,-8)),r:36}
+];
+const AWARD=[0,250,0];
+const K4M={p:sub(C4,mul(F4,1050)),t:add(C4,mul(UP4,-80))};
+const MODS=[['Data','143,211,255'],['Ops','111,242,185'],['Governance','255,196,107'],['Agent','255,158,203']];
+
+/* ---------- chapters ---------- */
+const K=[
+  {p:[0,1150,-1950],t:[0,0,0]},
+  {p:[860,170,-360],t:[330,0,330]},
+  {p:[0,190,-390],t:[0,10,0]},
+  {p:[-300,380,-470],t:[0,200,0]},
+  {p:CAM4,t:AIM4}
+];
+const CH=[
+ {tag:'CHAPTER 0 · MEGAZONE GALAXY',h:'메가존클라우드라는 <span class="grad">하나의 은하</span>',
+  p:'1998년 웹 에이전시로 출발해 국내 최초 AWS 파트너, 클라우드 업계 첫 유니콘을 지나 이제 AI 네이티브 기업으로. 클라우드에서 AI로 이어지는 혁신의 여정을 따라 은하를 탐험해 보세요.',
+  chips:['1998 설립','국내 최초 AWS 파트너','클라우드 업계 첫 유니콘','AI Native'],src:'출처: 메가존클라우드 회사 소개'},
+ {tag:'CHAPTER 1 · STARS & CONSTELLATIONS',h:'별 하나하나가 <span class="grad">함께한 고객</span>입니다',
+  p:'반짝이는 별은 함께 혁신한 고객, 이어진 별자리는 AWS·Google Cloud·Microsoft·네이버클라우드 등 국내외 파트너와의 협력입니다.',
+  stats:[[8000,'+','고객사'],[200,'+','파트너'],[2000,'여 명','전문 인력']],src:'출처: 메가존클라우드 보도자료 (2026.11.18)'},
+ {tag:'CHAPTER 2 · GALACTIC CORE',h:'은하의 중심, <span class="grad">Megazone AIR</span>',
+  p:'엔터프라이즈 AI OS인 AIR Studio는 4개 모듈로 데이터 연결부터 에이전트 개발·운영, 보안·거버넌스까지 하나의 플랫폼에서 관리합니다. 전략 수립 → 구축 → 활용 확산 → 운영 관리까지 엔드투엔드 AX를 제공합니다.',
+  chips:['Data','Ops','Governance','Agent'],src:'출처: 메가존클라우드 보도자료 (2026.11.18)'},
+ {tag:'CHAPTER 3 · THE BRIGHTEST STAR',h:'2026 Microsoft <span class="grad">올해의 파트너상</span> 한국 부문',
+  p:'Microsoft Ignite 2026에서 Copilot 도입부터 AI 에이전트 중심의 업무 전환까지, 엔드투엔드 지원 역량을 인정받았습니다.',
+  stats:[[85,'%+','금융사 대상 사용자 Copilot 활용 (3개월)'],[40,'%','제조 개발 생산성 향상 (30~40%)'],[35,'%','업무 작업 완료 시간 단축']],src:'출처: 메가존클라우드 보도자료 (2026.11.18) · 수치는 회사 발표 기준'},
+ {tag:'CHAPTER 4 · FIRST CONTACT',h:'은하의 끝에서 <span class="grad">네 개의 행성</span>을 만나다',
+  p:'M365 Copilot은 묻고 바로 답하고, Cowork는 맡아서 끝내고, Code는 만들고, Autopilot은 계속 실행합니다. 행성을 누르면 해당 이야기로 바로 이동합니다.',
+  go:true,src:''}
+];
+CH.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`장면 ${i+1}`);b.addEventListener('click',()=>{stopAuto();go(i);});dotsEl.appendChild(b);});
+const dotBtns=[...dotsEl.children];
+
+function renderPanel(i){
+  const c=CH[i];let html=`<div class="in"><div class="ig-tag">${c.tag}</div><h2>${c.h}</h2><p>${c.p}</p>`;
+  if(c.stats)html+=`<div class="ig-stats">${c.stats.map(s=>`<div><b><span class="cnt" data-to="${s[0]}">0</span>${s[1]}</b><small>${s[2]}</small></div>`).join('')}</div>`;
+  if(c.chips)html+=`<div class="ig-chips">${c.chips.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  if(c.go)html+=`<div class="ig-go"><button type="button" class="btn" data-enter="top">🚀 은하 속으로 들어가기</button><button type="button" class="btn ghost" data-enter="s1">M365 Copilot</button><button type="button" class="btn ghost" data-enter="scw">Cowork</button><button type="button" class="btn ghost" data-enter="s2">Code</button><button type="button" class="btn ghost" data-enter="s3">Autopilot</button></div>`;
+  if(c.src)html+=`<div class="ig-src">${c.src}</div>`;
+  panel.innerHTML=html+'</div>';
+  dotBtns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  panel.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to,t0=performance.now();
+    (function an(){const k=RM?1:Math.min(1,(performance.now()-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(an);})();});
+}
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-enter]');if(b)enter(b.dataset.enter);});
+
+/* ---------- camera state ---------- */
+let chap=0,from={p:K[0].p,t:K[0].t},trK=1,trStart=0,arrived=performance.now();
+const DUR=RM?1:2400;
+let userYaw=0,userPitch=0,auto=false,running=true,entering=false,warpStart=0,lockUntil=0;
+const WARP=RM?1:1700;
+const vis=CH.map((_,i)=>i===0?1:0);
+let curBase={p:K[0].p,t:K[0].t};
+function go(i){i=Math.max(0,Math.min(CH.length-1,i));if(i===chap&&trK>=1)return;from={p:curBase.p.slice(),t:curBase.t.slice()};chap=i;trStart=performance.now();trK=0;userYaw=0;userPitch=0;renderPanel(i);}
+function stopAuto(){}
+const cue=document.getElementById('igCue'),cueT=document.getElementById('igCueT');
+function cueText(){if(cueT)cueT.textContent=chap===CH.length-1?'한 번 더 스크롤하면 은하 속으로':'스크롤하거나 은하를 클릭해 계속';}
+function step(dir){const now=performance.now();if(entering||now<lockUntil)return;
+  if(dir>0){if(chap===CH.length-1){enter('top');return;}go(chap+1);}else{if(chap===0)return;go(chap-1);}
+  lockUntil=now+DUR+450;if(cue){cue.classList.add('busy');setTimeout(()=>cue.classList.remove('busy'),DUR);}cueText();}
+let wheelAcc=0,wheelT=0;
+intro.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-wheelT>250)wheelAcc=0;wheelT=now;
+  if(now<lockUntil||entering){wheelAcc=0;return;}wheelAcc+=e.deltaY;if(Math.abs(wheelAcc)>=45){const d=Math.sign(wheelAcc);wheelAcc=0;step(d);}},{passive:false});
+let swallowUntil=0;window.addEventListener('wheel',e=>{if(performance.now()<swallowUntil)e.preventDefault();},{passive:false});
+document.getElementById('igPrev').addEventListener('click',()=>{lockUntil=0;step(-1);});
+document.getElementById('igNext').addEventListener('click',()=>{lockUntil=0;step(1);});
+document.getElementById('igSkip').addEventListener('click',()=>enter('top'));
+
+/* ---------- drag / click ---------- */
+let drag=null,hits=[];
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yw:userYaw,pt:userPitch,m:0};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));
+  if(Math.abs(dx)>=Math.abs(dy))userYaw=drag.yw+dx*.004;});
+cv.addEventListener('pointerup',e=>{if(!drag)return;const m=drag.m,dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;
+  if(m>6){if(Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)*1.3){lockUntil=0;step(dy<0?1:-1);}return;}
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(chap===CH.length-1)for(const h of hits){if(Math.hypot(h.x-x,h.y-y)<Math.max(h.r,18)){enter(h.id);return;}}
+  step(1);});
+cv.addEventListener('pointercancel',()=>drag=null);
+document.addEventListener('keydown',e=>{if(intro.classList.contains('gone'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();lockUntil=0;step(1);}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();lockUntil=0;step(-1);}
+  else if(e.key==='Escape'){enter('top');}});
+
+/* ---------- enter main page ---------- */
+function enter(target){
+  if(entering)return;entering=true;warpStart=performance.now();stopAuto();
+  swallowUntil=performance.now()+WARP+1400;
+  ['igPanel','igCue'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='opacity .7s ease';el.style.opacity='0';}});
+  document.querySelectorAll('.ig-nav,.ig-hint,.ig-top').forEach(el=>{el.style.transition='opacity .7s ease';el.style.opacity='0';});
+  setTimeout(()=>{flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');},RM?0:WARP-450);
+  setTimeout(()=>{
+    intro.classList.add('gone');document.body.classList.remove('intro-lock');
+    const html=document.documentElement,prev=html.style.scrollBehavior;html.style.scrollBehavior='auto';
+    const el=target&&target!=='top'?document.getElementById(target):null;if(el)el.scrollIntoView();else window.scrollTo(0,0);
+    html.style.scrollBehavior=prev;window.dispatchEvent(new Event('scroll'));
+  },RM?30:WARP);
+  setTimeout(()=>{running=false;entering=false;flash.classList.remove('go');},RM?60:WARP+1100);
+}
+function replay(){
+  intro.classList.remove('gone');document.body.classList.add('intro-lock');
+  chap=0;trK=1;curBase={p:K[0].p,t:K[0].t};from=curBase;userYaw=userPitch=0;entering=false;
+  auto=false;lockUntil=0;cueText();
+  document.querySelectorAll('#igPanel,#igCue,.ig-nav,.ig-hint,.ig-top').forEach(el=>{el.style.opacity='';});
+  arrived=performance.now();renderPanel(0);
+  if(!running){running=true;requestAnimationFrame(loop);}
+  document.getElementById('igSkip').focus({preventScroll:true});
+}
+document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',replay));
+
+/* ---------- render ---------- */
+const LBL=[];
+function label(text,x,y,col,size,alpha){LBL.push({text,x,y,col,size,alpha});}
+function flushLabels(){ctx.globalCompositeOperation='source-over';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const l of LBL){ctx.font=`800 ${l.size}px system-ui,sans-serif`;const tw=ctx.measureText(l.text).width,ph=l.size+10;
+    ctx.globalAlpha=l.alpha*.85;ctx.fillStyle='rgba(8,12,32,.78)';ctx.beginPath();ctx.roundRect?ctx.roundRect(l.x-tw/2-10,l.y-ph/2,tw+20,ph,ph/2):ctx.rect(l.x-tw/2-10,l.y-ph/2,tw+20,ph);ctx.fill();
+    ctx.strokeStyle=l.col;ctx.globalAlpha=l.alpha*.5;ctx.lineWidth=1;ctx.stroke();
+    ctx.globalAlpha=l.alpha;ctx.fillStyle=l.col;ctx.fillText(l.text,l.x,l.y+1);}
+  LBL.length=0;ctx.textBaseline='alphabetic';}
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function loop(ts){
+  if(!running)return;requestAnimationFrame(loop);
+  const now=performance.now(),t=ts/1000;
+  const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+  ctx.setTransform(d,0,0,d,0,0);
+
+  /* camera */
+  const T=(chap===4&&w<760)?K4M:K[chap];
+  if(trK<1){const k=Math.min(1,(now-trStart)/DUR),e=ease(k);trK=k;
+    const p=lerp(from.p,T.p,e);p[1]+=Math.sin(Math.PI*e)*Math.min(260,len(sub(from.p,T.p))*.18);
+    curBase={p,t:lerp(from.t,T.t,e)};if(k>=1)arrived=now;}
+  else curBase={p:T.p,t:T.t};
+  vis.forEach((v,i)=>vis[i]+=((i===chap?1:0)-v)*.05);
+  let off=sub(curBase.p,curBase.t);const yaw=userYaw+(RM?0:Math.sin(t*.13)*(chap===CH.length-1?.025:.07)),cy=Math.cos(yaw),sy=Math.sin(yaw);
+  off=[off[0]*cy-off[2]*sy,off[1]+userPitch*len(off)*.6,off[0]*sy+off[2]*cy];
+  let P=add(curBase.t,off),TG=curBase.t;
+  let warp=0;if(entering&&!RM){warp=Math.min(1,(now-warpStart)/WARP);P=lerp(P,TG,ease(warp)*.85);}
+  const f=nrm(sub(TG,P)),rt=nrm(cross(f,[0,1,0])),up=cross(rt,f);
+  const fov=Math.min(w*1.15,h)*.95,cx=w/2,cy2=h/2;
+  const proj=q=>{const dd=sub(q,P),z=dot(dd,f);if(z<4)return null;const k=fov/z;return {x:cx+dot(dd,rt)*k,y:cy2-dot(dd,up)*k,z,k};};
+
+  /* background */
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#03050f';ctx.fillRect(0,0,w,h);
+  for(const s of BG){const z=dot([s.x,s.y,s.z],f);if(z<=.05)continue;const x=cx+dot([s.x,s.y,s.z],rt)*fov/z,y=cy2-dot([s.x,s.y,s.z],up)*fov/z;if(x<0||x>w||y<0||y>h)continue;
+    ctx.globalAlpha=.25+.45*(.5+.5*Math.sin(t*1.3+s.tw));ctx.fillStyle='#dfe6ff';ctx.fillRect(x,y,s.s,s.s);}
+
+  /* galaxy */
+  const gA=RM?0:t*.012,ca=Math.cos(gA),sa=Math.sin(gA);const rot=s=>[s.x*ca-s.z*sa,s.y,s.x*sa+s.z*ca];
+  ctx.globalCompositeOperation='lighter';
+  for(const n of NEB){const q=proj(rot(n));if(!q)continue;const sz=n.s*q.k*2;if(sz<4)continue;ctx.globalAlpha=Math.min(.55,.32*(1-warp*.5));ctx.drawImage(SPR[n.ci],q.x-sz/2,q.y-sz/2,sz,sz);}
+  const core=proj([0,0,0]);
+  if(core){const rr=Math.max(40,300*core.k);const g=ctx.createRadialGradient(core.x,core.y,0,core.x,core.y,rr);g.addColorStop(0,'rgba(255,236,214,.85)');g.addColorStop(.18,'rgba(255,200,170,.35)');g.addColorStop(.5,'rgba(185,166,255,.12)');g.addColorStop(1,'rgba(185,166,255,0)');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.arc(core.x,core.y,rr,0,7);ctx.fill();}
+  const STR=STARS.length;
+  for(let i=0;i<STR;i++){const s=STARS[i];const q=proj(rot(s));if(!q||q.x<-4||q.x>w+4||q.y<-4||q.y>h+4)continue;
+    const sz=Math.min(3,s.s*q.k*1.6+.35);ctx.globalAlpha=Math.min(1,.35+.65*(.6+.4*Math.sin(t*2+s.tw)))*(sz<.6?.5:1);
+    ctx.fillStyle=`rgb(${s.c})`;if(sz>1.7){ctx.beginPath();ctx.arc(q.x,q.y,sz/2,0,7);ctx.fill();}else ctx.fillRect(q.x-sz/2,q.y-sz/2,sz,sz);
+    if(warp>0){ctx.globalAlpha=.5*warp;ctx.strokeStyle=`rgb(${s.c})`;ctx.lineWidth=sz*.7;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x+(q.x-cx)*warp*.35,q.y+(q.y-cy2)*warp*.35);ctx.stroke();}}
+
+  /* constellations (chapter 1) */
+  if(vis[1]>.02){ctx.globalAlpha=vis[1]*.75;ctx.strokeStyle='rgba(143,211,255,.9)';ctx.lineWidth=1.1;
+    for(const [a,b] of CONS){const qa=proj(rot(STARS[a])),qb=proj(rot(STARS[b]));if(!qa||!qb)continue;ctx.beginPath();ctx.moveTo(qa.x,qa.y);ctx.lineTo(qb.x,qb.y);ctx.stroke();}
+    for(const [a] of CONS){const q=proj(rot(STARS[a]));if(!q)continue;const pr=3+2*Math.sin(t*3+a);ctx.globalAlpha=vis[1];ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(q.x,q.y,Math.max(1.5,pr*q.k*1.4),0,7);ctx.fill();}}
+
+  /* AIR modules (chapter 2) */
+  ctx.globalCompositeOperation='source-over';
+  const mv=.15+vis[2]*.85;
+  const mods=MODS.map((m,i)=>{const a=(RM?0:t*.35)+i*Math.PI/2;return {m,q:proj([Math.cos(a)*165,25+Math.sin(t+i)*8,Math.sin(a)*165])};}).filter(o=>o.q).sort((a,b)=>b.q.z-a.q.z);
+  if(core&&vis[2]>.02){ctx.globalAlpha=vis[2]*.5;ctx.strokeStyle='rgba(185,166,255,.7)';ctx.lineWidth=1;
+    ctx.beginPath();for(let i=0;i<=64;i++){const a=i/64*6.283,q=proj([Math.cos(a)*165,25,Math.sin(a)*165]);if(!q)continue;i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}ctx.stroke();}
+  for(const {m,q} of mods){const r=Math.max(3,16*q.k*1.3);ctx.globalAlpha=mv;
+    const g=ctx.createRadialGradient(q.x-r*.3,q.y-r*.3,1,q.x,q.y,r*2.6);g.addColorStop(0,'#fff');g.addColorStop(.25,`rgba(${m[1]},1)`);g.addColorStop(.45,`rgba(${m[1]},.35)`);g.addColorStop(1,`rgba(${m[1]},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r*2.6,0,7);ctx.fill();
+    if(vis[2]>.35&&r>5)label(m[0],q.x,q.y+r*2.2+10,`rgb(${m[1]})`,12,vis[2]);}
+  if(core&&vis[2]>.35)label('AIR Studio · Enterprise AI OS',core.x,core.y-Math.max(30,70*core.k),'#ffffff',15,vis[2]);
+
+  /* award star (chapter 3) */
+  const aw=proj(AWARD);
+  if(aw){const av=.12+vis[3]*.88,r=Math.max(2,26*aw.k);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=av;
+    const g=ctx.createRadialGradient(aw.x,aw.y,0,aw.x,aw.y,r*4);g.addColorStop(0,'rgba(255,245,210,1)');g.addColorStop(.2,'rgba(255,214,120,.7)');g.addColorStop(1,'rgba(255,196,107,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(aw.x,aw.y,r*4,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(255,230,170,.9)';ctx.lineWidth=1.6;const L=r*(5+Math.sin(t*2)*.8);
+    for(let i=0;i<8;i++){const a=i*Math.PI/4+(RM?0:t*.2),l=i%2?L*.55:L;ctx.beginPath();ctx.moveTo(aw.x,aw.y);ctx.lineTo(aw.x+Math.cos(a)*l,aw.y+Math.sin(a)*l);ctx.stroke();}
+    if(vis[3]>.02){for(let j=0;j<3;j++){const ph=((RM?0:t*.5)+j/3)%1;ctx.globalAlpha=vis[3]*(1-ph)*.7;ctx.beginPath();ctx.arc(aw.x,aw.y,r*(1.5+ph*6),0,7);ctx.stroke();}
+      if(vis[3]>.35)label('Microsoft Partner of the Year 2026 · Korea',aw.x,aw.y-r*5-18,'#ffe2a8',13,vis[3]);}}
+
+  /* planets */
+  ctx.globalCompositeOperation='source-over';hits=[];
+  const pl=PLANETS.map(p=>({p,q:proj(p.pos)})).filter(o=>o.q).sort((a,b)=>b.q.z-a.q.z);
+  for(const {p,q} of pl){const r=Math.max(1.5,p.r*q.k),pv=.5+vis[4]*.5;
+    if(r<2.5){ctx.globalAlpha=.9;ctx.fillStyle=p.hex;ctx.beginPath();ctx.arc(q.x,q.y,2.2,0,7);ctx.fill();continue;}
+    ctx.globalAlpha=pv;let g=ctx.createRadialGradient(q.x,q.y,r*.6,q.x,q.y,r*2.4);g.addColorStop(0,`rgba(${p.col},.45)`);g.addColorStop(1,`rgba(${p.col},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r*2.4,0,7);ctx.fill();
+    if(p.ring){ctx.globalAlpha=pv*.8;ctx.strokeStyle=`rgba(${p.col},.8)`;ctx.lineWidth=Math.max(1,r*.06);ctx.beginPath();ctx.ellipse(q.x,q.y,r*1.75,r*.45,-.25,Math.PI,2*Math.PI);ctx.stroke();}
+    ctx.globalAlpha=1;g=ctx.createRadialGradient(q.x-r*.35,q.y-r*.4,r*.08,q.x,q.y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.28,p.hex);g.addColorStop(1,'#1b1650');ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill();
+    ctx.globalAlpha=.25;ctx.strokeStyle='#fff';ctx.lineWidth=1;for(let b=-2;b<=2;b++){ctx.beginPath();ctx.ellipse(q.x,q.y+b*r*.32,r*Math.sqrt(Math.max(0,1-(b*.32)**2)),r*.08,0,0,7);ctx.stroke();}
+    if(p.ring){ctx.globalAlpha=pv;ctx.strokeStyle=`rgba(${p.col},.95)`;ctx.lineWidth=Math.max(1,r*.06);ctx.beginPath();ctx.ellipse(q.x,q.y,r*1.75,r*.45,-.25,0,Math.PI);ctx.stroke();}
+    if(vis[4]>.05&&r>9){const pulse=(RM?0:(t*.8+p.r)%1);ctx.globalAlpha=vis[4]*(1-pulse)*.8;ctx.strokeStyle=p.hex;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,q.y,r*(1.15+pulse*.7),0,7);ctx.stroke();
+      if(w<760){label(p.name,q.x,p.i%2?q.y-r*(p.ring?1.1:1)-16:q.y+r+18,'#ffffff',12,vis[4]);}else{label(p.name,q.x,q.y+r*(p.ring?1.05:1)+26,'#ffffff',Math.round(Math.min(16,11+r*.06)),vis[4]);label(p.sub,q.x,q.y+r+50,p.hex,11,vis[4]);}}
+    hits.push({id:p.id,x:q.x,y:q.y,r:r*1.3});}
+
+  /* warp tunnel */
+  if(warp>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=warp*.5;const g=ctx.createRadialGradient(cx,cy2,0,cx,cy2,Math.max(w,h)*.7);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.3,'rgba(185,166,255,.25)');g.addColorStop(1,'rgba(143,211,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+  flushLabels();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+
+/* ---------- start ---------- */
+const skip=/skip-intro/.test(location.hash);
+if(skip){intro.classList.add('gone');running=false;}
+else{document.body.classList.add('intro-lock');renderPanel(0);requestAnimationFrame(loop);}
+if(skip)renderPanel(0);
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('s0');if(!root)return;
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=[
+ {k:'HUMAN AMBITION · 사람',col:'#8fd3ff',ic:'🙋',en:'"AI should serve humanity, not the other way around"',
+  h:'AI는 사람을 위해 존재해야 하며, 그 반대가 아니다',
+  easy:'AI는 사람을 대체하는 것이 아니라 사람이 하려는 일을 더 크게 만들어 주는 도구입니다. 일하는 방식이 바뀌어도 사람의 판단과 전문성은 여전히 중요합니다.',
+  chips:['Copilot = 업무용 새 운영체제','Home · Office in Copilot','Code','Autopilot','Today','Workspaces (멀티플레이어)','Salesforce in Copilot (Preview)'],
+  cases:'고객 사례: Volkswagen 그룹 33만 명 이상 · Estée Lauder 1만 4천 명 이상에 Copilot 확대',
+  link:'오늘 데모의 <b>M365 Copilot · Code · Autopilot</b>이 바로 이 기둥입니다.'},
+ {k:'INTELLIGENCE · 지능',col:'#b9a6ff',ic:'🧠',en:'"Compound your intelligence without giving away your IP"',
+  h:'IP를 내주지 않고 조직의 지능을 복리로 키운다',
+  easy:'기업의 지식과 노하우는 기업이 직접 쌓고 소유해야 합니다. 쓸수록 조직 안에 지능이 쌓이도록, 맥락을 관리하고 재사용합니다.',
+  chips:['Microsoft IQ (GA · 350+ 커넥터)','Work IQ','Fabric IQ','Foundry IQ','Web IQ','비즈니스 플러그인','Foundry 지속 개선'],
+  cases:'에이전트의 성능은 일하는 맥락만큼 좋아집니다. Microsoft IQ는 조직의 업무 지식을 모으고, 관리하고, 재사용하는 플랫폼입니다.',
+  link:'데모에서 Copilot이 <b>메일·첨부 맥락(Work IQ)</b>으로 데이터를 정리하는 장면과 연결됩니다.'},
+ {k:'TRUST · 신뢰',col:'#ff9ecb',ic:'🛡️',en:'',
+  h:'스택의 모든 계층에서, 모든 사람을 위한 관측 가능성',
+  easy:'AI가 "문제없다"고 말하는 것을 믿는 대신, 회사가 AI에게 줄 권한을 직접 정하고, 한 일을 기록하고, 문제가 생기면 멈출 수 있어야 합니다.',
+  chips:['Agent 365','Microsoft Perception (레드·블루·그린 팀 에이전트)','AI 비용 관리 · Business Analytics','AI 투명성 이니셔티브'],
+  cases:'핵심 원칙: 인텔리전스의 공급과 그에 대한 권한을 분리하는 것이 아키텍처 차원의 필수 과제',
+  link:'데모의 <b>Autopilot 승인 단계</b>와 <b>Copilot Credits 비용 안내</b>가 이 기둥을 보여줍니다.'}
+];
+const cols=$$('.fe-col'),tabs=$$('.fe-tabs button'),det=$('#feDetail'),lbl=$('#feLbl'),stage=$('#feStage'),world=$('#feWorld');
+let sel=0;
+function show(i){sel=i;const p=P[i];
+  cols.forEach((c,j)=>{c.classList.toggle('sel',j===i);c.classList.toggle('dim',j!==i);});
+  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+  lbl.textContent=p.k.split(' · ')[0];
+  det.innerHTML=`<div class="swap" style="display:flex;flex-direction:column;gap:12px"><span class="tag" style="background:${p.col};align-self:flex-start">${p.ic} ${esc(p.k)}</span>
+   <h3>${esc(p.h)}</h3>${p.en?`<span class="q">${esc(p.en)} — Microsoft Source</span>`:'<span class="q">공식 소제목 번역 (사내 Ignite 리캡 자료 기준)</span>'}
+   <div class="fe-easy"><small>쉽게 말하면</small>${esc(p.easy)}</div>
+   <div class="fe-chips">${p.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>
+   <p style="font-size:12.8px;color:var(--mut)">${esc(p.cases)}</p>
+   <div class="fe-link">🔗 ${p.link}</div></div>`;}
+tabs.forEach(b=>b.addEventListener('click',()=>{pause();show(+b.dataset.p);}));
+cols.forEach(c=>c.addEventListener('click',()=>{pause();show(+c.dataset.p);}));
+/* sparks */
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fe-spark';s.style.left=(10+Math.random()*80)+'%';s.style.bottom=(8+Math.random()*20)+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.background=['#8fd3ff','#b9a6ff','#ff9ecb'][i%3];stage.appendChild(s);}
+/* rotation */
+let yaw=-18,ty=-18,drag=null,auto=true,idle=null,autoSel=true,lastSel=0;
+function pause(){auto=false;autoSel=false;clearTimeout(idle);idle=setTimeout(()=>{auto=true;},6000);}
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.fe-col'))return;drag={x:e.clientX,y:yaw};pause();});
+addEventListener('pointermove',e=>{if(!drag)return;ty=yaw=Math.max(-70,Math.min(70,drag.y+(e.clientX-drag.x)*.35));});
+addEventListener('pointerup',()=>{drag=null;});
+let vis=false;
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)stage.classList.add('built');}),{threshold:.25}).observe(stage);else stage.classList.add('built');
+(function loop(ts){requestAnimationFrame(loop);if(!vis)return;const t=ts/1000;
+  if(auto&&!drag&&!RM)ty=Math.sin(t*.35)*24;
+  yaw+=(ty-yaw)*.06;
+  const sc=Math.min(1,stage.clientWidth/560)*.92;
+  world.style.transform=`scale(${sc.toFixed(3)}) rotateX(-14deg) rotateY(${yaw.toFixed(2)}deg)`;
+  if(autoSel&&!RM&&stage.classList.contains('built')&&ts-lastSel>4500){lastSel=ts;show((sel+1)%3);}
+})(0);
+show(0);
+/* trust lab */
+const sw=$$('#feSw button'),rings=$$('.fe-shield .rg'),meter=$('#feMeter'),verdict=$('#feVerdict');
+const V=[['⚠ AI의 자기 보고만 믿는 상태','권한·기록·중지 장치가 하나도 없습니다','var(--red)'],['🟠 일부 통제','장치를 더 켜 보세요','var(--amber)'],['🟡 거의 다 왔어요','마지막 장치 하나가 남았습니다','var(--amber)'],['✓ 신뢰할 수 있는 위임','권한을 정하고, 기록하고, 멈출 수 있습니다','var(--mint)']];
+function upd(){const on=sw.filter(b=>b.getAttribute('aria-pressed')==='true').length;
+  sw.forEach((b,i)=>rings[i].classList.toggle('on',b.getAttribute('aria-pressed')==='true'));
+  meter.style.width=(on/3*100)+'%';const v=V[on];verdict.innerHTML=`<span style="color:${v[2]}">${v[0]}</span><small>${v[1]}</small>`;}
+sw.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();}));
+upd();
+/* timeline */
+const T=[['2022 · 10.12','Do more with less','Microsoft Cloud 통합 · 자동화 · 생산성','효율적인 도구로 사람의 성과를 지원'],
+ ['2023 · 11.15','Copilot for everyone','Microsoft 365 Copilot · Copilot Studio','도구의 효율에서 사람의 역량 확장으로'],
+ ['2024 · 11.19','Copilot is the UI for AI','Copilot Actions · agents · Azure AI Foundry','답변의 보조에서 실행의 위임으로'],
+ ['2025 · 11.18','Frontier Firms','Work IQ · Foundry IQ · Fabric IQ · Agent 365','개별 업무의 위임에서 조직 운영의 재설계로'],
+ ['2026 · 11.17','Human Ambition · Building the frontier ecosystem','Human Ambition · Intelligence · Trust','조직의 전환에서 성취의 조건 명료화로']];
+const tr=$('#feTrack');
+tr.innerHTML=T.map((r,i)=>`<button type="button" class="fe-yr${i===4?' now':''}" style="--d:${(i*.15).toFixed(2)}s"><span class="y">${r[0]}</span><b>${esc(r[1])}</b><span>${esc(r[2])}</span><em>${esc(r[3])}</em></button>`).join('');
+tr.addEventListener('click',e=>{const b=e.target.closest('.fe-yr');if(!b)return;$$('.fe-yr').forEach(x=>x.classList.toggle('on',x===b));});
+const ft=$('#feTime');if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ft.classList.add('in');}),{threshold:.2}).observe(ft);else ft.classList.add('in');
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('scw');if(!root)return;
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PRE=[
+ {t:'재고 현황 경영진 보고',d:'메일·첨부 취합 → 분석 → Excel·PPT',
+  goal:'이번 달 [Inventory] 메일과 첨부 재고 파일을 취합해 법인별 요약 Excel과 경영진 보고용 PPT 3장을 만들어줘',
+  plan:['메일·첨부파일 수집','법인별 집계와 지연 원인 분석','요약표와 슬라이드 작성'],
+  lanes:[['수집','📥','메일 11건 · 첨부 9개 확인','Auto · 빠르게'],['분석','📊','법인별 집계 · 지연 2곳 원인 정리','Auto · 깊게 추론'],['작성','✍️','요약표 · 슬라이드 3장 구성','Auto · 균형']],
+  files:[['📗','재고 요약','Excel'],['📙','경영진 보고 3장','PowerPoint'],['📘','출처 메모','Word']]},
+ {t:'경쟁사 비교 브리프',d:'3곳 병렬 조사 → 한 장 브리프',
+  goal:'경쟁사 3곳의 최근 AI 서비스 발표를 각각 조사해서 비교표와 한 장짜리 브리프로 정리해줘',
+  plan:['경쟁사별 조사를 서브에이전트에 분배','병렬 조사 결과 통합','비교표·브리프 작성'],
+  lanes:[['경쟁사 A','🔎','최근 발표·가격·대상 조사','Auto · 빠르게'],['경쟁사 B','🔎','최근 발표·가격·대상 조사','Auto · 빠르게'],['경쟁사 C','🔎','최근 발표·가격·대상 조사','Auto · 빠르게']],
+  files:[['📘','한 장 브리프','Word'],['📗','비교표','Excel'],['📙','요약 2장','PowerPoint']]},
+ {t:'교육 결과 보고 패키지',d:'설문 집계 → 의견 분류 → 보고서',
+  goal:'지난 교육의 Forms 설문 결과를 분석해서 만족도 요약, 개선 의견 분류, 결과 보고서를 만들어줘',
+  plan:['설문 응답 집계','주관식 의견 주제별 분류','결과 보고서 작성'],
+  lanes:[['집계','🧮','문항별 평균·응답 수 계산','Auto · 빠르게'],['분류','🗂️','주관식 의견 주제별 그룹화','Auto · 깊게 추론'],['작성','✍️','개선 제안 포함 보고서','Auto · 균형']],
+  files:[['📗','설문 집계','Excel'],['📘','결과 보고서','Word'],['📙','요약 2장','PowerPoint']]}
+];
+let cur=0,fast=false,rid=0,busy=false;
+const presets=$('#cwPresets'),log=$('#cwLog'),goalT=$('#cwGoalT'),goal=$('#cwGoal'),lanes=$$('.cw-lane'),merge=$('#cwMerge'),files=$('#cwFiles'),state=$('#cwState'),chat=$('#cwChat');
+const seg=k=>root.querySelector(`path[data-seg="${k}"]`);
+presets.innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(p.t)}<small>${esc(p.d)}</small></button>`).join('');
+function paint(){const p=PRE[cur];goalT.textContent=p.goal;
+  lanes.forEach((l,i)=>{l.querySelector('.nm').textContent=p.lanes[i][0];l.querySelector('i').textContent=p.lanes[i][1];l.querySelector('.task').textContent=p.lanes[i][2];l.querySelector('.mdl').textContent='Auto';});
+  files.innerHTML=p.files.map(f=>`<div class="cw-file"><b>${f[0]}</b><span>${esc(f[1])}</span><small>${esc(f[2])}</small></div>`).join('');}
+function reset(){rid++;busy=false;goal.classList.remove('on');lanes.forEach(l=>{l.classList.remove('on','done');l.querySelector('.cw-bar span').style.width='0';});
+  merge.classList.remove('on','done');$$('path').forEach(p=>p.classList.remove('on','done'));chat.classList.remove('show');
+  state.textContent='ready';log.innerHTML='<li class="m">작업을 고르고 "Cowork에 맡기기"를 눌러 시작하세요.</li>';$('#cwRun').disabled=false;$('#cwRun').textContent='▶ Cowork에 맡기기';paint();}
+presets.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;cur=+b.dataset.i;$$('#cwPresets button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));reset();});
+$('#cwFast').addEventListener('click',()=>{fast=!fast;$('#cwFast').setAttribute('aria-checked',fast);});
+const sp=()=>RM?.05:(fast?.55:1);
+const wait=ms=>new Promise(r=>setTimeout(r,ms*sp()));
+function add(txt,cls){const li=document.createElement('li');li.className=cls||'';li.textContent=txt;log.appendChild(li);log.scrollTop=log.scrollHeight;}
+async function run(){
+  if(busy)return;reset();busy=true;const my=rid,alive=()=>my===rid;const p=PRE[cur];$('#cwRun').disabled=true;log.innerHTML='';
+  chat.classList.add('show');state.textContent='handoff…';await wait(1100);if(!alive())return;
+  goal.classList.add('on');state.textContent='planning…';add('🎯 목표 확인: '+p.t,'s');await wait(600);
+  add('🗺️ 계획 수립','s');for(const s of p.plan){if(!alive())return;add('  · '+s,'m');await wait(420);}
+  ['a0','a1','a2'].forEach(k=>seg(k).classList.add('on'));state.textContent='running ×3';
+  add('🧩 서브에이전트 3개에 나눠 동시에 실행'+(fast?' (Fast mode)':''),'s');
+  const dur=[2300,3100,2700].map(d=>d*sp()),t0=performance.now(),done=[0,0,0];
+  lanes.forEach((l,i)=>{l.classList.add('on');l.querySelector('.mdl').textContent=p.lanes[i][3];});
+  await new Promise(res=>{(function tick(){if(!alive())return res();const now=performance.now();let all=true;
+    lanes.forEach((l,i)=>{const k=Math.min(1,(now-t0)/dur[i]);l.querySelector('.cw-bar span').style.width=(k*100).toFixed(1)+'%';
+      if(k>=1&&!done[i]){done[i]=1;l.classList.remove('on');l.classList.add('done');seg('a'+i).classList.replace('on','done');seg('b'+i).classList.add('on');add(`✓ ${p.lanes[i][0]} 완료`,'ok');}
+      if(k<1)all=false;});
+    all?res():requestAnimationFrame(tick);})();});
+  if(!alive())return;
+  merge.classList.add('on');state.textContent='merging…';add('🔗 결과 통합 · 일관성 검토','s');await wait(1300);if(!alive())return;
+  ['b0','b1','b2'].forEach(k=>seg(k).classList.replace('on','done'));merge.classList.replace('on','done');seg('c').classList.add('on');
+  const fs=$$('.cw-file');for(const f of fs){if(!alive())return;f.classList.add('in');await wait(380);}
+  seg('c').classList.replace('on','done');
+  add(`📦 완성 결과물 ${fs.length}개 · Office에서 바로 편집 가능`,'ok');add('👀 사용자가 검토하고 필요하면 추가 지시','m');
+  state.textContent='done ✓';busy=false;$('#cwRun').disabled=false;$('#cwRun').textContent='↻ 다시 맡기기';
+}
+$('#cwRun').addEventListener('click',run);$('#cwReset').addEventListener('click',reset);
+/* tilt */
+const stage=$('#cwStage'),scene=$('#cwScene');
+stage.addEventListener('pointermove',e=>{if(RM||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  scene.style.transform=`rotateX(${(6-y*8).toFixed(2)}deg) rotateY(${(x*12).toFixed(2)}deg)`;});
+stage.addEventListener('pointerleave',()=>{scene.style.transform='rotateX(6deg)';});
+scene.style.transform='rotateX(6deg)';
+paint();
+let auto=false;
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!auto){auto=true;run();}}),{threshold:.45}).observe(stage);
+})();
+</script>
+</body>
+</html>
