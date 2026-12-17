@@ -1162,10 +1162,10 @@ const cv=document.getElementById('galaxy'),ctx=cv.getContext('2d');
 const panel=document.getElementById('igPanel'),dotsEl=document.getElementById('igDots'),flash=document.getElementById('igFlash');
 const bgm=document.getElementById('galaxyBgm'),bgmPlay=document.getElementById('bgmPlay'),bgmRestart=document.getElementById('bgmRestart'),bgmStop=document.getElementById('bgmStop');let bgmStarted=false,bgmFadeTimer=null;
 function syncBgmControl(){if(bgmPlay)bgmPlay.setAttribute('aria-pressed',String(bgmStarted&&!bgm.paused));}
-function startBgm(restart=false){if(!bgm||intro.classList.contains('gone'))return;clearInterval(bgmFadeTimer);if(restart)bgm.currentTime=0;bgm.volume=.38;bgmStarted=true;bgm.play().then(syncBgmControl).catch(()=>{bgmStarted=false;syncBgmControl();});}
+function startBgm(restart=false){if(!bgm||intro.classList.contains('gone'))return;clearInterval(bgmFadeTimer);if(restart)bgm.currentTime=0;const target=.3;bgm.volume=0;bgmStarted=true;bgm.play().then(()=>{syncBgmControl();const steps=40;let count=0;bgmFadeTimer=setInterval(()=>{count++;bgm.volume=Math.min(target,target*count/steps);if(count>=steps)clearInterval(bgmFadeTimer);},30);}).catch(()=>{bgmStarted=false;syncBgmControl();});}
 function stopBgm(reset=false){if(!bgm)return;clearInterval(bgmFadeTimer);bgm.pause();if(reset)bgm.currentTime=0;bgmStarted=false;syncBgmControl();}
-function resetBgm(){stopBgm(true);if(bgm)bgm.volume=.38;}
-function fadeOutBgm(duration=650){if(!bgm||bgm.paused)return;clearInterval(bgmFadeTimer);const start=bgm.volume,steps=Math.max(1,Math.round(duration/30));let count=0;bgmFadeTimer=setInterval(()=>{count++;bgm.volume=Math.max(0,start*(1-count/steps));if(count>=steps){stopBgm(false);bgm.volume=.38;}},30);}
+function resetBgm(){stopBgm(true);if(bgm)bgm.volume=0;}
+function fadeOutBgm(duration=650){if(!bgm||bgm.paused)return;clearInterval(bgmFadeTimer);const start=bgm.volume,steps=Math.max(1,Math.round(duration/30));let count=0;bgmFadeTimer=setInterval(()=>{count++;bgm.volume=Math.max(0,start*(1-count/steps));if(count>=steps){stopBgm(false);bgm.volume=0;}},30);}
 bgmPlay?.addEventListener('click',e=>{e.stopPropagation();bgm.paused?startBgm(false):stopBgm(false);});
 bgmRestart?.addEventListener('click',e=>{e.stopPropagation();startBgm(true);});
 bgmStop?.addEventListener('click',e=>{e.stopPropagation();stopBgm(true);});
