@@ -657,7 +657,7 @@ nav.steps a{padding:7px 9px;font-size:12px}
   </div>
   <div class="demo-entry reveal">
     <div class="demo-copy"><small>INTERACTIVE DEMO · OUTLOOK</small><h3>M365 Copilot으로 메일 업무를 직접 경험해 보세요</h3><p>메일 요약부터 질문, 후속 조치와 회의 예약까지 Outlook 시나리오를 따라갑니다.</p></div>
-    <button class="btn" type="button" data-demo="ClickThrough_All/CopilotOutlook_Demo_v1.html"><span>✦ M365 Copilot in Outlook 데모보기</span></button>
+    <a class="btn" href="https://minajin-megazone.github.io/Megazone-Galaxy-M365Copilot/ClickThrough_All/CopilotOutlook_Demo_v1.html" data-demo="ClickThrough_All/CopilotOutlook_Demo_v1.html"><span>✦ M365 Copilot in Outlook 데모보기</span></a>
   </div>
 </section>
 <section id="scw">
@@ -706,7 +706,7 @@ nav.steps a{padding:7px 9px;font-size:12px}
   </div>
   <div class="demo-entry reveal">
     <div class="demo-copy"><small>INTERACTIVE DEMO · COWORK OFFICE</small><h3>여러 단계의 업무를 Word, Excel, PowerPoint로 끝내 보세요</h3><p>하나의 요청에서 3종 파일 제작, 검토, 공유, 미팅 생성까지 이어지는 Cowork 시나리오입니다.</p></div>
-    <button class="btn" type="button" style="background:linear-gradient(135deg,var(--c1),var(--mint))" data-demo="ClickThrough_All/CopilotCowork_Office_Demo_v1.html"><span>✦ M365 Copilot Cowork 데모보기</span></button>
+    <a class="btn" href="https://minajin-megazone.github.io/Megazone-Galaxy-M365Copilot/ClickThrough_All/CopilotCowork_Office_Demo_v1.html" style="background:linear-gradient(135deg,var(--c1),var(--mint))" data-demo="ClickThrough_All/CopilotCowork_Office_Demo_v1.html"><span>✦ M365 Copilot Cowork 데모보기</span></a>
   </div>
   <div class="cw-vs">
     <div class="glass reveal"><span class="tag" style="background:var(--c1)">💬 Chat · Assist</span><h4>지금 묻고, 바로 받는다</h4>
@@ -742,7 +742,7 @@ nav.steps a{padding:7px 9px;font-size:12px}
   </div>
   <div class="demo-entry reveal">
     <div class="demo-copy"><small>INTERACTIVE DEMO · COPILOT CODE</small><h3>자연어로 설명한 GIS 업무 앱을 직접 만들어 보세요</h3><p>데이터와 기능 요구를 입력해 Copilot Code가 지도 기반 앱을 완성해 가는 과정을 따라갑니다.</p></div>
-    <button class="btn" type="button" style="background:linear-gradient(135deg,var(--c2),var(--sky))" data-demo="ClickThrough_All/CopilotCode_GIS_Demo_v1.html"><span>✦ Copilot Code 데모보기</span></button>
+    <a class="btn" href="https://minajin-megazone.github.io/Megazone-Galaxy-M365Copilot/ClickThrough_All/CopilotCode_GIS_Demo_v1.html" style="background:linear-gradient(135deg,var(--c2),var(--sky))" data-demo="ClickThrough_All/CopilotCode_GIS_Demo_v1.html"><span>✦ Copilot Code 데모보기</span></a>
   </div>
   <div class="caps">
     <div class="glass reveal"><h5>🗣️ 말로 앱 만들기</h5><p>웹앱·대시보드·사내 도구를 자연어 설명으로 만듭니다.</p></div>
@@ -759,7 +759,7 @@ nav.steps a{padding:7px 9px;font-size:12px}
     <p>Autopilot은 클라우드에서, Scout는 내 PC에서 실행되는 개인 에이전트입니다. 위쪽 토글로 둘을 바꾸고, 궤도의 노드를 눌러 각각 무엇을 할 수 있는지 확인하세요. <b>PC 전원</b>을 끄면 차이가 보입니다.</p></div></div>
   <div class="demo-entry reveal">
     <div class="demo-copy"><small>DEMO REPLACEMENT NOTICE · SCOUT</small><h3>Autopilot 데모는 현재 Scout 시나리오로 대체됩니다</h3><p>Autopilot의 목표 실행 경험을 PC에서 수행하는 Scout 여행 업무 데모로 미리 살펴봅니다.</p></div>
-    <button class="btn" type="button" style="background:linear-gradient(135deg,var(--c3),var(--lav))" data-demo="ClickThrough_All/Scout_Trip_Demo_v1.html"><span>✦ Scout 데모보기</span></button>
+    <a class="btn" href="https://minajin-megazone.github.io/Megazone-Galaxy-M365Copilot/ClickThrough_All/Scout_Trip_Demo_v1.html" style="background:linear-gradient(135deg,var(--c3),var(--lav))" data-demo="ClickThrough_All/Scout_Trip_Demo_v1.html"><span>✦ Scout 데모보기</span></a>
   </div>
   <div class="s3grid reveal" style="margin-top:18px">
     <div class="glass"><div class="hubwrap" id="hubwrap">
@@ -1112,16 +1112,17 @@ chips.addEventListener('click',async e=>{const b=e.target.closest('.chip');if(!b
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const txt=b.dataset.copyText||($('#'+b.dataset.copy)||{}).textContent||'';
   try{await navigator.clipboard.writeText(txt);b.textContent='복사됨 ✓';}catch(_){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='복사됨 ✓';}catch(__){b.textContent='복사 실패';}ta.remove();}
   setTimeout(()=>b.textContent='복사',1600);});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('a[data-demo]');if(!b)return;
+  const href=b.getAttribute('href');
+  if(!href)return;
+  e.preventDefault();
+  const destination=location.protocol==='file:'?new URL(b.dataset.demo,location.href).href:href;
   const rect=b.getBoundingClientRect(),warp=document.getElementById('demoWarp');
   warp.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);warp.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
   document.body.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);document.body.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
-  document.body.classList.add('demo-transition');setTimeout(()=>{
-    const demoPath=b.dataset.demo;
-    const isPublished=location.protocol==='https:'&&location.hostname==='minajin-megazone.github.io';
-    const destination=isPublished?new URL('/Megazone-Galaxy-M365Copilot/'+demoPath,location.origin).href:new URL(demoPath,location.href).href;
-    location.assign(destination);
-  },RM?30:320);
+  document.body.classList.add('demo-transition');
+  clearTimeout(window.__demoNavTimer);
+  window.__demoNavTimer=setTimeout(()=>location.assign(destination),RM?30:320);
 });
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 $$('.reveal').forEach(el=>ro.observe(el));
