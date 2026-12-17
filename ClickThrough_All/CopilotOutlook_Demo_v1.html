@@ -49,10 +49,11 @@
   /* Dual-Layer Crossfade Screenshots */
   .shot-layer {
     position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-    background: #f5f7fa; opacity: 0; transform: scale(1.012);
-    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    background: #080d19; opacity: 0; transform: scale(1.012);
+    transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
+  .shot-layer[src=""] { visibility: hidden; }
   .shot-layer.active { opacity: 1; transform: scale(1); z-index: 2; }
   .shot-layer.under { opacity: 1; transform: scale(1); z-index: 1; }
   .shot-layer.no-trans { transition: none !important; }
