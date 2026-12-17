@@ -288,13 +288,13 @@ footer{max-width:1280px;margin:40px auto 0;padding:30px 22px 50px;border-top:1px
 .demo-entry .btn span{position:relative}
 @keyframes demoSpin{to{transform:rotate(360deg)}}
 #demoWarp{position:fixed;inset:0;z-index:300;pointer-events:none;visibility:hidden;opacity:0;--warp-x:50vw;--warp-y:50vh}
-#demoWarp::before{content:"";position:absolute;left:var(--warp-x);top:var(--warp-y);width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,#fff 0 3%,var(--c1) 14%,var(--c2) 36%,var(--c3) 58%,#070b18 72%);box-shadow:0 0 120px 60px rgba(185,166,255,.65)}
-#demoWarp::after{content:"DEMO";position:absolute;left:var(--warp-x);top:var(--warp-y);transform:translate(-50%,-50%) scale(.4);font:900 12px "Pretendard","Malgun Gothic",sans-serif;letter-spacing:.3em;color:#09112b;opacity:0}
+#demoWarp::before{content:"";position:absolute;left:var(--warp-x);top:var(--warp-y);width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,#10172e 0 8%,#27366b 28%,#6b58a6 50%,#090d20 72%);box-shadow:0 0 100px 44px rgba(143,180,255,.38)}
+#demoWarp::after{content:"DEMO";position:absolute;left:var(--warp-x);top:var(--warp-y);transform:translate(-50%,-50%) scale(.75);font:900 12px "Pretendard","Malgun Gothic",sans-serif;letter-spacing:.3em;color:#eaf1ff;opacity:0;text-shadow:0 0 16px rgba(143,211,255,.65)}
 body.demo-transition{overflow:hidden}
-body.demo-transition main,body.demo-transition header,body.demo-transition footer{transform:scale(.985);filter:blur(3px);transition:transform .65s cubic-bezier(.7,0,.3,1),filter .65s;transform-origin:var(--warp-x) var(--warp-y)}
+body.demo-transition main,body.demo-transition header,body.demo-transition footer{transform:scale(.992);filter:blur(1.5px);transition:transform .3s cubic-bezier(.4,0,.2,1),filter .3s;transform-origin:var(--warp-x) var(--warp-y)}
 body.demo-transition #demoWarp{visibility:visible;opacity:1}
-body.demo-transition #demoWarp::before{transform:translate(-50%,-50%) scale(240);transition:transform .78s cubic-bezier(.65,0,.2,1)}
-body.demo-transition #demoWarp::after{opacity:1;transform:translate(-50%,-50%) scale(1);transition:.35s .2s}
+body.demo-transition #demoWarp::before{transform:translate(-50%,-50%) scale(240);transition:transform .34s cubic-bezier(.4,0,.2,1)}
+body.demo-transition #demoWarp::after{opacity:1;transform:translate(-50%,-50%) scale(1);transition:.14s .08s}
 @media (max-width:700px){.demo-entry{align-items:stretch;flex-direction:column}.demo-entry .btn{justify-content:center}}
 </style>
 <style>
@@ -1105,7 +1105,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if
   const rect=b.getBoundingClientRect(),warp=document.getElementById('demoWarp');
   warp.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);warp.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
   document.body.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);document.body.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
-  document.body.classList.add('demo-transition');setTimeout(()=>location.href=b.dataset.demo,RM?40:720);
+  document.body.classList.add('demo-transition');setTimeout(()=>location.href=b.dataset.demo,RM?30:320);
 });
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 $$('.reveal').forEach(el=>ro.observe(el));
