@@ -312,6 +312,9 @@ body.intro-lock{overflow:hidden}
 .ig-topr{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .ig-topr button{padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ig-topr button:hover{background:rgba(255,255,255,.16)}
+.ig-audio{display:flex;gap:5px;padding-right:4px;border-right:1px solid var(--line)}
+.ig-topr .ig-audio button{width:38px;height:36px;padding:0;display:grid;place-items:center;font-size:15px}
+.ig-topr .ig-audio button[aria-pressed=true]{background:rgba(143,211,255,.2);border-color:rgba(143,211,255,.5);color:var(--sky)}
 .ig-panel{position:absolute;left:clamp(24px,4vw,150px);top:50%;bottom:auto;transform:translateY(-50%);width:clamp(560px,33vw,940px);padding:clamp(28px,2vw,52px);border-radius:26px;background:rgba(10,14,36,.76);border:1px solid rgba(143,211,255,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 28px 90px rgba(0,0,0,.6),0 0 50px rgba(143,180,255,.12);z-index:3}
 .ig-panel .in{animation:igIn .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes igIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
@@ -520,11 +523,17 @@ nav.steps a{padding:7px 9px;font-size:12px}
 </head>
 <body>
 <div id="intro" role="dialog" aria-modal="true" aria-label="메가존 은하 인트로">
+  <audio id="galaxyBgm" src="galaxy-intro-compatible.mp3" preload="auto"></audio>
   <canvas id="galaxy" aria-label="메가존클라우드 은하 3D 애니메이션" role="img"></canvas>
   <div class="ig-vign" aria-hidden="true"></div>
   <div class="ig-top">
     <span class="ig-brand"><i aria-hidden="true"></i>MEGAZONE GALAXY</span>
     <div class="ig-topr">
+      <div class="ig-audio" role="group" aria-label="인트로 음악 컨트롤">
+        <button type="button" id="bgmPlay" aria-label="음악 재생" title="음악 재생" aria-pressed="false">▶</button>
+        <button type="button" id="bgmRestart" aria-label="처음부터 다시 재생" title="처음부터 다시 재생">↻</button>
+        <button type="button" id="bgmStop" aria-label="음악 멈춤" title="음악 멈춤">■</button>
+      </div>
       <button type="button" id="igSkip">건너뛰기 ↷</button>
     </div>
   </div>
@@ -1151,6 +1160,19 @@ if(['s1','scw','s2','s3'].includes(returnTarget)){
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=document.getElementById('galaxy'),ctx=cv.getContext('2d');
 const panel=document.getElementById('igPanel'),dotsEl=document.getElementById('igDots'),flash=document.getElementById('igFlash');
+const bgm=document.getElementById('galaxyBgm'),bgmPlay=document.getElementById('bgmPlay'),bgmRestart=document.getElementById('bgmRestart'),bgmStop=document.getElementById('bgmStop');let bgmStarted=false,bgmFadeTimer=null;
+function syncBgmControl(){if(bgmPlay)bgmPlay.setAttribute('aria-pressed',String(bgmStarted&&!bgm.paused));}
+function startBgm(restart=false){if(!bgm||intro.classList.contains('gone'))return;clearInterval(bgmFadeTimer);if(restart)bgm.currentTime=0;bgm.volume=.38;bgmStarted=true;bgm.play().then(syncBgmControl).catch(()=>{bgmStarted=false;syncBgmControl();});}
+function stopBgm(reset=false){if(!bgm)return;clearInterval(bgmFadeTimer);bgm.pause();if(reset)bgm.currentTime=0;bgmStarted=false;syncBgmControl();}
+function resetBgm(){stopBgm(true);if(bgm)bgm.volume=.38;}
+function fadeOutBgm(duration=650){if(!bgm||bgm.paused)return;clearInterval(bgmFadeTimer);const start=bgm.volume,steps=Math.max(1,Math.round(duration/30));let count=0;bgmFadeTimer=setInterval(()=>{count++;bgm.volume=Math.max(0,start*(1-count/steps));if(count>=steps){stopBgm(false);bgm.volume=.38;}},30);}
+bgmPlay?.addEventListener('click',e=>{e.stopPropagation();bgm.paused?startBgm(false):stopBgm(false);});
+bgmRestart?.addEventListener('click',e=>{e.stopPropagation();startBgm(true);});
+bgmStop?.addEventListener('click',e=>{e.stopPropagation();stopBgm(true);});
+bgm?.addEventListener('ended',()=>{bgmStarted=false;syncBgmControl();});
+let bgmAutoAttempted=false;
+function startBgmOnGesture(e){if(bgmAutoAttempted||e.target.closest?.('.ig-audio'))return;bgmAutoAttempted=true;['pointerdown','keydown','wheel','touchstart'].forEach(type=>removeEventListener(type,startBgmOnGesture));startBgm(false);}
+['pointerdown','keydown','wheel','touchstart'].forEach(type=>addEventListener(type,startBgmOnGesture,{passive:type==='wheel'||type==='touchstart'}));
 
 /* ---------- seeded random ---------- */
 let seed=20261117;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
@@ -1278,7 +1300,7 @@ document.addEventListener('keydown',e=>{if(intro.classList.contains('gone'))retu
 
 /* ---------- enter main page ---------- */
 function enter(target){
-  if(entering)return;entering=true;warpStart=performance.now();stopAuto();
+  if(entering)return;entering=true;warpStart=performance.now();stopAuto();fadeOutBgm(RM?30:650);
   swallowUntil=performance.now()+WARP+1400;
   ['igPanel','igCue'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='opacity .7s ease';el.style.opacity='0';}});
   document.querySelectorAll('.ig-nav,.ig-hint,.ig-top').forEach(el=>{el.style.transition='opacity .7s ease';el.style.opacity='0';});
@@ -1292,12 +1314,13 @@ function enter(target){
   setTimeout(()=>{running=false;entering=false;flash.classList.remove('go');},RM?60:WARP+1100);
 }
 function replay(){
-  intro.classList.remove('gone');document.body.classList.add('intro-lock');
+  intro.classList.remove('gone');document.body.classList.add('intro-lock');resetBgm();
   chap=0;trK=1;curBase={p:K[0].p,t:K[0].t};from=curBase;userYaw=userPitch=0;entering=false;
   auto=false;lockUntil=0;cueText();
   document.querySelectorAll('#igPanel,#igCue,.ig-nav,.ig-hint,.ig-top').forEach(el=>{el.style.opacity='';});
   arrived=performance.now();renderPanel(0);
   if(!running){running=true;requestAnimationFrame(loop);}
+  startBgm(true);
   document.getElementById('igSkip').focus({preventScroll:true});
 }
 document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',replay));
