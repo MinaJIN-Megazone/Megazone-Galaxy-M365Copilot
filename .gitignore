@@ -7,3 +7,4 @@ Thumbs.db
 __pycache__/
 ppt_assets/
 ppt_assets_v2/
+*.pptx
