@@ -49,10 +49,11 @@
   /* Dual-Layer Crossfade Screenshots */
   .shot-layer {
     position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-    background: #f5f7fa; opacity: 0; transform: scale(1.012);
-    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    background: #080d19; opacity: 0; transform: scale(1.012);
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
+  .shot-layer[src=""] { visibility: hidden; }
   .shot-layer.active { opacity: 1; transform: scale(1); z-index: 2; }
   .shot-layer.under { opacity: 1; transform: scale(1); z-index: 1; }
   .shot-layer.no-trans { transition: none !important; }
@@ -427,8 +428,9 @@
   .hero-left .cs-title { font-size: clamp(24px, 2.6vw, 46px); }
   .hero-sub2 { display: block; margin-top: 0.5em; font-size: 0.62em; line-height: 1.35; letter-spacing: -0.01em; }
   #transition-veil { display: block !important; background: radial-gradient(circle at 50% 45%, #0b1326 0%, #050914 100%); }
-  .shot-layer { transform: none; transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-  #timelapse-overlay { background: rgba(6,11,24,.72); backdrop-filter: blur(8px); }
+  .shot-layer { transform: none; transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1); background-color: #080d19 !important; }
+  #viewport, #image-frame { background: #080d19 !important; }
+  #timelapse-overlay { background: rgba(6,11,24,.88); backdrop-filter: blur(10px); }
   .tl-card { background: rgba(11,18,36,.96); color: #f8fafc; border-color: rgba(96,165,250,.5); box-shadow: 0 24px 70px rgba(0,0,0,.62); }
   .galaxy-return { position: fixed; right: 18px; top: 18px; z-index: 9999; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 11px 16px; border: 1px solid rgba(143,211,255,.5); border-radius: 999px; color: #eef4ff; background: rgba(8,13,31,.86); backdrop-filter: blur(16px); box-shadow: 0 10px 36px rgba(0,0,0,.38), 0 0 26px rgba(143,211,255,.18); font: 800 13px var(--font); text-decoration: none; transition: transform .22s, background .22s, box-shadow .22s; }
   .galaxy-return:hover { transform: translateY(-2px); background: rgba(20,32,64,.96); }
