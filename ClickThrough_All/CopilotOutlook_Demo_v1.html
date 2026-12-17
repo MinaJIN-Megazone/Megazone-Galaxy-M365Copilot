@@ -1570,10 +1570,10 @@ function clearTransitions(resetVeil = true) {
 function transitionToStep(targetIndex, opts = {}) {
   const target = Math.max(0, Math.min(STEPS.length - 1, targetIndex));
   if (target === current) return;
-  const preDelay = opts.preDelay ?? 150;
-  const fadeOut = opts.fadeOut ?? 280;
-  const hold = opts.hold ?? 100;
-  const fadeIn = opts.fadeIn ?? 440;
+  const preDelay = opts.preDelay ?? 50;
+  const fadeOut = opts.fadeOut ?? 160;
+  const hold = opts.hold ?? 40;
+  const fadeIn = opts.fadeIn ?? 220;
 
   clearTransitions(false);
   const myToken = transitionToken;
@@ -1593,7 +1593,7 @@ function transitionToStep(targetIndex, opts = {}) {
       renderStep(target, true);
       const activeImg = getActiveImg();
       const ready = (STEPS[target].type === "shot" && activeImg && activeImg.decode)
-        ? Promise.race([activeImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 120))])
+        ? Promise.race([activeImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 70))])
         : Promise.resolve();
       ready.then(() => {
         if (myToken !== transitionToken) return;
