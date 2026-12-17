@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Megazone Galaxy로 이동</title>
+<script>
+(function(){
+  var base='/Megazone-Galaxy-M365Copilot/';
+  var hash=location.hash;
+  var path=decodeURIComponent(location.pathname).toLowerCase();
+  var section=/[?#&](s1|scw|s2|s3)(?:[&#]|$)/.exec(location.href)?.[1] || '';
+  var target=base+'galaxy.html'+(section?'#'+section:hash);
+  location.replace(target);
+})();
+</script>
+<style>
+html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#070b14;color:#eef1ff;font:700 16px "Pretendard","Malgun Gothic",sans-serif}a{color:#8fd3ff}
+</style>
+</head>
+<body><p><a href="/Megazone-Galaxy-M365Copilot/">Megazone Galaxy로 이동 중…</a></p></body>
+</html>

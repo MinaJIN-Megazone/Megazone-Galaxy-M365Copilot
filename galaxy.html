@@ -1116,7 +1116,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if
   const rect=b.getBoundingClientRect(),warp=document.getElementById('demoWarp');
   warp.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);warp.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
   document.body.style.setProperty('--warp-x',`${rect.left+rect.width/2}px`);document.body.style.setProperty('--warp-y',`${rect.top+rect.height/2}px`);
-  document.body.classList.add('demo-transition');setTimeout(()=>location.href=b.dataset.demo,RM?30:320);
+  document.body.classList.add('demo-transition');setTimeout(()=>{
+    const demoPath=b.dataset.demo;
+    const isPublished=location.protocol==='https:'&&location.hostname==='minajin-megazone.github.io';
+    const destination=isPublished?new URL('/Megazone-Galaxy-M365Copilot/'+demoPath,location.origin).href:new URL(demoPath,location.href).href;
+    location.assign(destination);
+  },RM?30:320);
 });
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 $$('.reveal').forEach(el=>ro.observe(el));
