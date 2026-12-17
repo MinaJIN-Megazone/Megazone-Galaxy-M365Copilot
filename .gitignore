@@ -3,3 +3,7 @@ Thumbs.db
 *.tmp
 *.log
 .vscode/
+.venv/
+__pycache__/
+ppt_assets/
+ppt_assets_v2/
