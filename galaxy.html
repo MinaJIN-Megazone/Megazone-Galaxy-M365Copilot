@@ -733,6 +733,10 @@ nav.steps a{padding:7px 9px;font-size:12px}
       <div class="ctrl"><button class="btn" type="button" id="build">▶ 빌드 실행</button><button class="btn ghost" type="button" id="buildReset">↺ 초기화</button></div>
     </div>
   </div>
+  <div class="demo-entry reveal">
+    <div class="demo-copy"><small>INTERACTIVE DEMO · COPILOT CODE</small><h3>자연어로 설명한 GIS 업무 앱을 직접 만들어 보세요</h3><p>데이터와 기능 요구를 입력해 Copilot Code가 지도 기반 앱을 완성해 가는 과정을 따라갑니다.</p></div>
+    <button class="btn" type="button" style="background:linear-gradient(135deg,var(--c2),var(--sky))" data-demo="ClickThrough_All/CopilotCode_GIS_Demo_v1.html"><span>✦ Copilot Code 데모보기</span></button>
+  </div>
   <div class="caps">
     <div class="glass reveal"><h5>🗣️ 말로 앱 만들기</h5><p>웹앱·대시보드·사내 도구를 자연어 설명으로 만듭니다.</p></div>
     <div class="glass reveal"><h5>👀 미리보기 · 대화로 수정</h5><p>결과를 보면서 "이 부분 바꿔줘"처럼 말로 다듬습니다.</p></div>
@@ -1122,7 +1126,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 'use strict';
 const intro=document.getElementById('intro');if(!intro)return;
 const returnTarget=location.hash.slice(1);
-if(['s1','scw','s3'].includes(returnTarget)){
+if(['s1','scw','s2','s3'].includes(returnTarget)){
   intro.style.transition='none';intro.classList.add('gone');document.body.classList.remove('intro-lock');
   const alignReturn=()=>{const html=document.documentElement,previousScrollBehavior=html.style.scrollBehavior;
     html.style.scrollBehavior='auto';document.getElementById(returnTarget).scrollIntoView({block:'start'});
